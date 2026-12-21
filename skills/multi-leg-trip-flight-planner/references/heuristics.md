@@ -2,7 +2,7 @@
 
 This file is a list of patterns that can make a multi-segment trip cheaper or easier. Each entry is a hypothesis. Test it on the trip. Do not use it as a fact.
 
-Rule D3 in `SKILL.md` gives the trigger for each entry. The numeric values are in `config.yaml`.
+The scripts decide which entries apply (rule D3). The numeric values are in `config.yaml`.
 
 Prices and schedules change. The patterns stay true for longer than the examples.
 

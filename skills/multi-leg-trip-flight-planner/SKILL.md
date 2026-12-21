@@ -55,12 +55,12 @@ This file uses each term below with only this meaning.
 
 ## Files
 
-- `config.yaml`: all the numeric values for the rules. A value from the user replaces it for this trip.
+- `config.yaml`: all the numeric values for the rules.
 - `scripts/planner.py`: the commands for the deterministic steps. The rules are in `scripts/plib/`.
 - `references/state-schema.md`: the format of the trip input and the state file.
 - `references/wave-runner.md`: how to give a search wave to a subagent, and the brief for the subagent.
 - `references/heuristics.md`: routing and pricing patterns, with dated examples.
-- `references/tool-notes.md`: work methods and known problems for each search tool. It has a section for LetsFG only.
+- `references/tool-notes.md`: the behavior and known problems of each search tool. It has a section for LetsFG only.
 
 ## How to run the commands
 
@@ -203,32 +203,32 @@ If the user gives or changes a trip fact, write it to the memory.
 ## After the plan
 
 1. For each new pattern or tool behavior that you found, propose an entry for `references/heuristics.md` or `references/tool-notes.md`. Use the format of that file.
-2. If a config value gave a bad result on this trip, propose a new value. Give the key, the old value, the new value, and the reason. If the user agrees, change `config.yaml` and add a line to its change log.
-3. If LetsFG changed its output format, `ingest` reports "unreadable". Save the new output as a fixture in `tests/fixtures/letsfg/` and fix the parser.
+2. If a config value gave a bad result on this trip, propose a new value. Give the key, the old value, the new value, and the reason. If the user agrees, change it as the top of `config.yaml` tells you.
+3. If `ingest` reported "unreadable", tell the user that LetsFG changed its output format and the parser needs a fix. Keep the saved file.
 
 ---
 
 ## Decision rules
 
-The code is the specification of each rule. The table gives the command that applies the rule and the code that holds it. All numeric values are in `config.yaml`.
+The scripts apply these rules. All numeric values are in `config.yaml`.
 
-| Rule | What it decides | Command | Code |
-|---|---|---|---|
-| D1 | Defaults for items that the user did not answer | `init` | `rules.d1_limits` |
-| D2 | The date window of each segment | `plan` | `rules.d2_segments` |
-| D3 | The heuristics that apply | `plan` | `rules.d3_heuristics` |
-| D4 | The wave of each search | `plan`, `gateways` | `rules.d4_wave1`, `rules.plan_wave2` |
-| D5 | The gateway candidates, in order | `gateways` | `rules.d5_candidates` |
-| D6 | Whether to do the gateway scan | `gateways` | `rules.d6_gateway_scan` |
-| D7 | Which searches to cut when a wave is over budget | `gateways`, `confirm` | `rules.d7_cut` |
-| D8 | Risk flags and connection limits | `ingest`, `build` | `rules.option_filters`, `build.option_flags`, `build._junction` |
-| D9 | Two airports in one city, and the transfer | `ingest`, `build` | `rules.same_city`, `build._junction` |
-| D10 | Unknown bag fees | `build` | `build.bag_fee` |
-| D11 | The adjusted cost | `build` | `build.partial_cost`, `build.build_plans` |
-| D12 | The order of the plans and the finalists | `build`, `confirm` | `build.d12_order`, `build.d12_finalists` |
-| D13 | Searches with no options | `ingest` | `rules.d13_retry` |
-| D14 | Carrier hubs as gateways | `gateways` (second run) | `rules.d14_carrier_hubs` |
-| D15 | The next step | `next` | `build.d15_next_step` |
+| Rule | What it decides |
+|---|---|
+| D1 | Defaults for items that the user did not answer |
+| D2 | The date window of each segment |
+| D3 | The heuristics that apply |
+| D4 | The wave of each search |
+| D5 | The gateway candidates, in order |
+| D6 | Whether to do the gateway scan |
+| D7 | Which searches to cut when a wave is over budget |
+| D8 | Risk flags and connection limits |
+| D9 | Two airports in one city, and the transfer |
+| D10 | Unknown bag fees |
+| D11 | The adjusted cost |
+| D12 | The order of the plans and the finalists |
+| D13 | Searches with no options |
+| D14 | Carrier hubs as gateways |
+| D15 | The next step |
 
 ### Steps that the script does not do
 

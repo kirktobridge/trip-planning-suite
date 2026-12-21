@@ -9,7 +9,6 @@
 #
 # All values are first defaults. They are not yet tested on real trips.
 # To change a value, edit it here and add a line to the change log at the end.
-# Do not write these numbers into SKILL.md or the reference files.
 
 currency: USD
 
@@ -52,7 +51,8 @@ dates:
 
 # Search calls that the scripts write.
 search:
-  response_mode: summary               # summary leaves out the card and leg lines; the parser works with both modes
+  response_mode: summary               # summary: smaller results, but self-transfer times are inferred
+                                       # (longest layover = change of ticket). Use full if exact times matter.
   max_results: 5                       # max_results for each get_flight_results call (LetsFG also adds the cheapest and fastest)
   cost_per_search: 1                   # Budget units for one flight search
   cost_per_probe: 1                    # Budget units for one probe (true cost not known; refer to tool-notes.md)

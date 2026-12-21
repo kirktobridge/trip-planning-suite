@@ -11,28 +11,15 @@ Claude skills for planning and pricing complex trips: multi-leg itineraries, ope
 ## Layout
 
 ```
-skills/
-  <skill-name>/
-    SKILL.md              # region-neutral process instructions
-    config.yaml           # every tunable threshold, with a change log
-    scripts/              # deterministic rules as code (planner.py CLI + plib/)
-    tests/                # pytest suite; fixtures/letsfg holds real tool output
-    references/
-      heuristics.md       # ontology of routing/pricing patterns, with dated examples
-      tool-notes.md       # quirks and practices per search tool (e.g. LetsFG)
-      state-schema.md     # trip input and state file formats
+skills/<skill-name>/
+  SKILL.md       # the procedure (its "Files" section lists the rest)
+  config.yaml    # tunable values
+  scripts/       # deterministic rules as code
+  references/    # loaded on demand: tool notes, heuristics, formats
+  tests/
 ```
 
-Run the tests with:
-
-```bash
-cd skills/multi-leg-trip-flight-planner && python3 -m pytest -q tests
-```
-
-The skill instructions stay general. Anything specific to a region, route, season or tool belongs in `references/`:
-
-- **Heuristics** are hypotheses to test, each with *Pattern / Applies when / Test / Watch for / Observed*. Add dated observations after each trip; drop examples older than about 3 years.
-- **Tool notes** get one section per search tool.
+Working on this repo: read [`CLAUDE.md`](CLAUDE.md).
 
 ## Installing a skill
 

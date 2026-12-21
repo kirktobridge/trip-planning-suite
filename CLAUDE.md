@@ -1,0 +1,21 @@
+# CLAUDE.md
+
+Each fact has one home. Change it there and link to it; do not copy it.
+
+| Topic | Home |
+|---|---|
+| What the repo is, installing a skill | `README.md` |
+| The procedure the model follows | `skills/<skill>/SKILL.md` |
+| Every numeric value, and how to change one | `skills/<skill>/config.yaml` |
+| Code layout, tests, fixtures | `skills/<skill>/scripts/README.md` |
+| Search tool behavior and quirks | `skills/<skill>/references/tool-notes.md` |
+| Routing and pricing patterns | `skills/<skill>/references/heuristics.md` |
+
+## Rules for this repo
+
+- `SKILL.md` and `references/` use ASD-STE100-style English: short sentences, one instruction per sentence, and only the terms in the `SKILL.md` Terms table.
+- `SKILL.md` is loaded every time the skill runs. Keep in it only what the model needs on every run; put the rest in `references/` or `scripts/`.
+- Do not put numbers in Markdown files that `config.yaml` holds. Refer to the key.
+- Tests must pass before a commit.
+- LetsFG searches spend the owner's daily credits. Use fixtures; do a live search only when the owner asks. Never book.
+- Work on the session branch. Merge to `main` (fast-forward) only when the owner asks.
