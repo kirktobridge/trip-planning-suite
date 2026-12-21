@@ -8,7 +8,8 @@ Each fact has one home. Change it there and link to it; do not copy it.
 | The procedure the model follows | `skills/<skill>/SKILL.md` |
 | Every numeric value, and how to change one | `skills/<skill>/config.yaml` |
 | Code layout, tests, fixtures | `skills/<skill>/scripts/README.md` |
-| Search tool behavior and quirks | `skills/<skill>/references/tool-notes.md` |
+| Facts about a search tool | `skills/<skill>/references/tools/<tool>/behavior.md` |
+| How the planner uses a search tool | `skills/<skill>/references/tools/<tool>/usage.md` |
 | Routing and pricing patterns | `skills/<skill>/references/heuristics.md` |
 
 ## Rules for this repo

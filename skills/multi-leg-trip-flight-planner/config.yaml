@@ -55,7 +55,7 @@ search:
                                        # (longest layover = change of ticket). Use full if exact times matter.
   max_results: 5                       # max_results for each get_flight_results call (LetsFG also adds the cheapest and fastest)
   cost_per_search: 1                   # Budget units for one flight search
-  cost_per_probe: 1                    # Budget units for one probe (true cost not known; refer to tool-notes.md)
+  cost_per_probe: 1                    # Budget units for one probe (true cost not known; refer to references/tools/letsfg/behavior.md)
 
 # D3. Heuristic triggers.
 triggers:

@@ -60,7 +60,8 @@ This file uses each term below with only this meaning.
 - `references/state-schema.md`: the format of the trip input and the state file.
 - `references/wave-runner.md`: how to give a search wave to a subagent, and the brief for the subagent.
 - `references/heuristics.md`: routing and pricing patterns, with dated examples.
-- `references/tool-notes.md`: the behavior and known problems of each search tool. It has a section for LetsFG only.
+- `references/tools/<tool>/behavior.md`: facts about a search tool and its known problems.
+- `references/tools/<tool>/usage.md`: how the planner uses that tool. There is a folder for LetsFG only.
 
 ## How to run the commands
 
@@ -90,9 +91,8 @@ Do these steps in one turn, all at the same time:
 1. Read the memory. Find trip facts and a method to use fewer leave days.
 2. Read `config.yaml` and `references/state-schema.md`.
 3. Read `references/heuristics.md`.
-4. Read the section of `references/tool-notes.md` for your search tool.
-5. Load the schemas of the search tool.
-6. Get the allowance from the search tool. Save the answer to `<scratchpad>/allowance.json`.
+4. Read `references/tools/<tool>/usage.md` for your search tool. Load the tools that its section "In the main conversation" gives.
+5. Get the allowance from the search tool. Save the answer to `<scratchpad>/allowance.json`.
 
 ### 0b. Intake
 
@@ -142,14 +142,9 @@ Do not do searches in this phase.
 
 ### Method for each wave
 
-Give each wave to a subagent. Follow `references/wave-runner.md`. Do not call the search tool in the main conversation: its results are large and fill the context.
+Give each wave to a subagent. Follow `references/wave-runner.md`. Do not call the search tools in the main conversation.
 
-The subagent starts all the calls in one turn, saves each result to a file, runs `P ingest` for each, and does the retries (rule D13). Then:
-
-1. Run `P summary --wave N`. Use this output as the result of the wave.
-2. If `summary` gives `still_planned` searches, follow step 4 of `references/wave-runner.md`.
-
-`ingest` applies the hard limits, writes the service facts (C1, C2, R2), and labels estimates. `config.search.response_mode` and `config.search.max_results` keep each result small.
+`ingest` applies the hard limits, writes the service facts (C1, C2, R2), and labels estimates.
 
 ### 2a. Wave 1: baselines and probes
 
@@ -202,7 +197,7 @@ If the user gives or changes a trip fact, write it to the memory.
 
 ## After the plan
 
-1. For each new pattern or tool behavior that you found, propose an entry for `references/heuristics.md` or `references/tool-notes.md`. Use the format of that file.
+1. For each new pattern or tool behavior that you found, propose an entry for `references/heuristics.md` or `references/tools/<tool>/behavior.md`. If it changes how to use the tool, also propose a change to `usage.md`. Use the format of each file.
 2. If a config value gave a bad result on this trip, propose a new value. Give the key, the old value, the new value, and the reason. If the user agrees, change it as the top of `config.yaml` tells you.
 3. If `ingest` reported "unreadable", tell the user that LetsFG changed its output format and the parser needs a fix. Keep the saved file.
 
