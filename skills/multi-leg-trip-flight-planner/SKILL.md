@@ -1,24 +1,23 @@
 ---
 name: multi-leg-trip-flight-planner
-description: Plan and price multi-leg or open-jaw trips (stopovers, gateway cities, fixed-date events) with a flight search tool; use when finding the cheapest sensible routing across several segments.
+description: Evaluate, explore, price and plan multi-leg or open-jaw trips (stopovers, gateway cities, fixed-date events) with a flight search tool, while finding the optimal routing: cheap, efficient, sensible routing across several segments that maximizes how we use our time.
 ---
 
-# Multi-leg trip flight planner
+# Multi-Leg Trip Flight Planner
 
-A repeatable process for pricing trips with several segments, such as home → stopover city → region A → region B → home. The goal is the cheapest routing that respects hard dates and comfort limits. It works phase by phase so constraints don't surface halfway through and force searches to be redone.
+A repeatable process for pricing trips with several segments, such as home → stopover city → region A → region B → home. The goal is optimal routing w.r.t. a variety of concerns: price, hard dates, comfort limits, varying PTO balances between group members, location appeal, etc.
 
-These instructions are deliberately region-neutral. Two reference files hold everything else:
+## Reference Files
 
 - `references/heuristics.md`: an ontology of routing and pricing patterns. Each entry says when the pattern applies, how to test it, and dated real-world examples. Read it during Phases 1 and 3. Treat entries as hypotheses to check, never as facts about a route.
 - `references/tool-notes.md`: quirks and working practices for specific search tools (currently LetsFG). Read the section for the tool in use before Phase 2.
 
 ## Phase 0: Constraint intake (one round of questions, before any search)
 
-Ask only what isn't already known from memory or the conversation. Use a structured question tool where available.
+Use a structured question tool where available.
 
-- **Hard dates:** fixed events (a tour, a wedding, a conference) and any buffer around them.
+- **Hard dates:** fixed events (a tour, a wedding, a conference, an agreed-upon window) and any buffer around them.
 - **Ground segments:** days wanted in each region and the must-do items there. Must-do items decide which airports are acceptable, so ask what the person wants to see before assuming the main airport.
-- **Allowed airports:** every acceptable entry and exit airport per region, plus nearby home airports the traveller would use.
 - **Stopovers:** acceptable length, any wish-list cities, and whether the stopover is wanted for itself or only worth it if it saves money.
 - **Comfort limits:** maximum total travel hours, maximum connections, whether separate tickets are OK, whether overnight or very early arrivals are OK.
 - **Party and bags:** headcount, and whether checked bags are needed.
