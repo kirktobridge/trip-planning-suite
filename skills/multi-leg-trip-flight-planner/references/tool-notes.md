@@ -87,3 +87,13 @@ The results tell you to call `present_flight_options` and show cards. For a comp
 ### Booking
 
 Do not call `book_flight` until the user gives approval for one specific option.
+
+### Other ways to call LetsFG (checked 2026-12-21, not used)
+
+The source is the public repository `letsfg/letsfg`, commit `2dcc61e`.
+
+- **Website routes (`/api/search`, `/api/results/{id}`):** Do not call them directly. `docs/mcp.md` says that they are for the website and can change without notice.
+- **`letsfg` CLI and Python SDK (`letsfg search … --json`):** These are allowed. They need a one-time approval (`letsfg auth`), and no card or developer key. But two files in the repository say that this route allows only 3 searches in 10 minutes (the MCP allows 30). A trip of 25 searches would take approximately 80 minutes. The JSON gives the full journey times, `is_combo` for a self-transfer, and `ancillaries.checked_bag`, but no times for each flight. Use the CLI only for a small number of searches, for example to check one finalist again.
+- **Developer API (`X-API-Key`):** This is a separate paid product. Search needs a connected card. 200 searches are free after each booking, then 500 searches cost $5.
+
+The MCP with the wave subagent (`references/wave-runner.md`) is the selected method.
