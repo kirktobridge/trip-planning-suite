@@ -1,73 +1,83 @@
 ---
 name: multi-leg-trip-flight-planner
-description: Evaluate, explore, price and plan multi-leg or open-jaw trips (stopovers, gateway cities, fixed-date events) with a flight search tool, while finding the optimal routing: cheap, efficient, sensible routing across several segments that maximizes how we use our time.
+description: Plan and price multi-leg and open-jaw trips with a flight search tool. Use it for trips with stopovers, gateway cities, or fixed-date events. Find the routing with the best balance of price, travel time, and time at each destination.
 ---
 
 # Multi-Leg Trip Flight Planner
 
-A repeatable process for pricing trips with several segments, such as home → stopover city → region A → region B → home. The goal is optimal routing w.r.t. a variety of concerns: price, hard dates, comfort limits, varying PTO balances between group members, location appeal, etc.
+Use this procedure to price trips that have several segments. An example is: home → stopover city → region A → region B → home.
+
+The goal is the routing that best satisfies all the user's constraints. Constraints include price, fixed dates, comfort limits, leave balances for each traveler, and destination appeal.
 
 ## Reference Files
 
-- `references/heuristics.md`: an ontology of routing and pricing patterns. Each entry says when the pattern applies, how to test it, and dated real-world examples. Read it during Phases 1 and 3. Treat entries as hypotheses to check, never as facts about a route.
-- `references/tool-notes.md`: quirks and working practices for specific search tools (currently LetsFG). Read the section for the tool in use before Phase 2.
+- `references/heuristics.md`: a catalog of routing and pricing patterns. Each entry gives the conditions for the pattern, a test for it, and dated real-world examples. Read this file during Phases 1 and 3. Each entry is a hypothesis. Test it. Do not use it as a fact about a route.
+- `references/tool-notes.md`: known behaviors and work methods for specific search tools. Currently, it has a section for LetsFG only. Before Phase 2, read the section for the tool that you use.
 
-## Phase 0: Constraint intake (one round of questions, before any search)
+## Phase 0: Constraint intake
 
-Use a structured question tool where available.
+Ask all questions in one round, before you do a search. If a structured question tool is available, use it.
 
-- **Hard dates:** fixed events (a tour, a wedding, a conference, an agreed-upon window) and any buffer around them.
-- **Ground segments:** days wanted in each region and the must-do items there. Must-do items decide which airports are acceptable, so ask what the person wants to see before assuming the main airport.
-- **Stopovers:** acceptable length, any wish-list cities, and whether the stopover is wanted for itself or only worth it if it saves money.
-- **Comfort limits:** maximum total travel hours, maximum connections, whether separate tickets are OK, whether overnight or very early arrivals are OK.
-- **Party and bags:** headcount, and whether checked bags are needed.
-- **Work or calendar constraints:** which days cost leave. Apply any leave-minimizing method stored in memory.
+- **Hard dates:** Ask for fixed events, for example a tour, a wedding, a conference, or an agreed travel window. Ask for buffer days before or after these events.
+- **Ground segments:** Ask how many days the user wants in each region. Ask for the must-do items in each region. The must-do items decide which airports are acceptable. Thus, ask what the user wants to see before you select the main airport.
+- **Stopovers:** Ask for the acceptable stopover length and any preferred cities. Ask if the user wants the stopover for its own value, or only if it decreases the price.
+- **Comfort limits:** Ask for the maximum total travel hours and the maximum number of connections. Ask if separate tickets are acceptable. Ask if overnight or very early arrivals are acceptable.
+- **Party and bags:** Ask how many people travel. Ask if they need checked bags.
+- **Work or calendar constraints:** Ask which days use leave. If memory contains a method to use fewer leave days, apply that method.
 
-If no one is available to answer, state the assumptions taken and proceed.
+If the user cannot answer, state your assumptions. Then continue.
 
 ## Phase 1: Segment map
 
-Write the trip as a chain of segments, each with a date window:
+Write the trip as a chain of segments. Give each segment a date window:
 `Home → [Gateway out] → Region A (entry / exit airport) → Region B → [Gateway back] → Home`
 
-- Each arrow is a segment that can be priced as its own one-way.
-- Bracketed gateways are optional. Each one is a variable: none, or one of N candidate cities.
-- Check `heuristics.md` for patterns that change the map's shape, such as open-jaw entry and exit, or positioning flights.
+- Each arrow is one segment. You can price each segment as a separate one-way ticket.
+- Gateways in brackets are optional. Each gateway is a variable: no gateway, or one of N candidate cities.
+- Read `heuristics.md` for patterns that change the structure of the map. Examples are open-jaw entry and exit, and positioning flights.
 
 ## Phase 2: Broad scan
 
-- Check the tool's search budget first, then plan the scan to fit it. Roughly: broad scan 60%, verification 25%, slack 15%.
-- For each long segment, scan a wide set of candidate origins or destinations: major hubs in the home country, plus hubs in other regions served by cheap regional carriers. Pick the candidates from the geography of this trip, not from a fixed list.
-- Price the single-ticket baseline for the whole outbound and return journeys, to compare against.
-- Use date-window or calendar pricing where the tool offers it. Treat calendar figures as estimates and label them that way.
-- Run independent searches in parallel. Save large results to files and extract the key fields, rather than loading full result sets into context.
-- Record service-pattern facts as they appear: days of the week a route operates, departure times just after midnight, airports in the same city that need a transfer between them.
+- First, get the search allowance of the tool. Then plan the scan to stay in that allowance. Use approximately 60% for the broad scan, 25% for verification, and 15% as a reserve.
+- For each long segment, scan many candidate origins or destinations. Include the major hubs in the home country. Also include hubs in other regions that cheap regional airlines serve. Select the candidates from the geography of this trip. Do not use a fixed list.
+- Get the single-ticket price for the full outbound journey and for the full return journey. Use these prices as the baseline for comparison.
+- If the tool gives date-window or calendar prices, use them. These prices are estimates. Label them as estimates.
+- Run independent searches in parallel. Save large results to files. Extract only the key fields. Do not load full result sets into context.
+- When you find facts about the service pattern, record them. Examples are the days of the week that a route operates, departures just after midnight, and two airports in one city that need a transfer.
 
 ## Phase 3: Build and rank combinations
 
-Build each candidate plan from its segments and compare them in one table:
+Make each candidate plan from its segments. Compare all plans in one table:
 
 | Plan | Total per person | Flights | Travel hours | Stopover hours | Days per region | Leave days | Risks |
 
-- Risks: separate tickets (no protected connection), arrivals at unsociable hours, bag-less fares, airport changes in the same city, long layovers, any figures that are still estimates.
-- Run the relevant `heuristics.md` checks against the candidates (for example, whether a stopover saves money in this direction, or whether a round trip beats two one-ways).
-- Drop any plan that breaks a Phase 0 limit. Keep the top 3–4, and give each a whole-trip total per person and for the whole party.
+- Risks include:
+  - Separate tickets, which do not protect the connection
+  - Arrivals at night or very early in the morning
+  - Fares that do not include bags
+  - Airport changes in one city
+  - Long layovers
+  - Figures that are still estimates
+- Apply the related `heuristics.md` tests to the candidates. For example, test if a stopover decreases the price in this direction. Also test if a round trip costs less than two one-way tickets.
+- Remove each plan that exceeds a Phase 0 limit. Keep the best 3–4 plans. For each plan, give the total trip price per person and for the full party.
 
 ## Phase 4: Verify the finalists
 
-- Run full searches for the exact dates of every finalist segment that is still an estimate. Don't present an estimate as a price. If verification isn't possible, label it as an estimate.
-- Check that connections between separate tickets are workable.
+- For each finalist segment that has only an estimated price, run a full search for the exact dates. Do not show an estimate as a price. If you cannot verify a price, label it as an estimate.
+- Make sure that each connection between separate tickets is possible. Check the connection time and the airports.
 
 ## Phase 5: Deliverable
 
-- A recommendation in one or two sentences: which plan, why, and the main trade-off.
-- A comparison of the finalists (cost, flights, dates and times, days in each place, risks).
-- A route map when several plans are being compared: inline for a quick look, or an artifact page if it will be shared with travel companions.
-- Notes: fare types and bag rules, flagged estimates, and searches that came back empty or with gaps.
-- Offer one next step: verify more dates, watch a price, or book. Never book without the user's explicit yes for one specific offer.
+Give these items:
+
+- A recommendation in one or two sentences. State the plan, the reason, and the main trade-off.
+- A comparison of the finalists. Include cost, flights, dates and times, days in each place, and risks.
+- A route map if you compare several plans. For a quick review, show the map inline. If the user will share it with other travelers, make an artifact page.
+- Notes: fare types and bag rules, flagged estimates, and searches that gave no results or incomplete results.
+- One proposed next step: verify more dates, watch a price, or book. Do not book an offer until the user explicitly approves that specific offer.
 
 ## Throughout
 
-- When the user adds a constraint, airport or city mid-stream, slot it into the segment map, search only the affected segments, and update the comparison table instead of starting over.
-- Write durable trip facts (fixed dates, party, priorities, airport flexibility) to memory as they're stated.
-- After the trip is planned, propose additions to `heuristics.md` or `tool-notes.md` for any pattern or quirk that was new. Add them in the files' own formats.
+- If the user adds a constraint, airport, or city during the work, add it to the segment map. Search only the segments that it changes. Update the comparison table. Do not start again.
+- When the user states durable trip facts, write them to memory. These facts include fixed dates, the party, priorities, and airport flexibility.
+- After you complete the plan, propose additions to `heuristics.md` or `tool-notes.md` for each new pattern or tool behavior. Use the format of each file.
