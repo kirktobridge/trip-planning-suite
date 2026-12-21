@@ -1,0 +1,116 @@
+# Configuration for the multi-leg trip flight planner.
+#
+# This file holds every numeric value that the decision rules in SKILL.md use.
+# The rules refer to each value as config.<section>.<key>.
+#
+# Order of precedence:
+#   1. A value that the user gives for this trip.
+#   2. The value in this file.
+#
+# All values are first defaults. They are not yet tested on real trips.
+# To change a value, edit it here and add a line to the change log at the end.
+# Do not write these numbers into SKILL.md or the reference files.
+
+currency: USD
+
+# Share of the search allowance for each part of the work. The total must be 1.0.
+budget:
+  wave1_share: 0.25        # Baselines, calendars, gateway probes
+  wave2_share: 0.35        # Gateways and heuristic tests
+  wave3_share: 0.25        # Confirmation of estimates
+  reserve_share: 0.15      # Changes from the user and retries
+
+# D1. Defaults for items that the user does not answer.
+defaults:
+  buffer_before_event_days: 1
+  buffer_after_event_days: 0
+  max_travel_hours_per_direction: 30
+  max_connections_per_segment: 2
+  separate_tickets_acceptable: true
+  night_arrivals_acceptable: true      # If true, night arrivals get a risk flag only
+  stopover_nights_min: 1
+  stopover_nights_max: 2
+  stopover_has_own_value: false
+  hotel_per_traveler_per_night: 80     # In config.currency
+  nearby_hub_acceptable: false
+  time_value_per_traveler_per_hour: 25 # In config.currency
+  checked_bags_per_traveler: 1
+  leave_days_available: null           # null = no limit; report leave days only
+  audience: user_only                  # user_only | other_travelers
+
+# Definitions in the Terms table of SKILL.md.
+times:
+  night_arrival_start: "23:00"         # Local time
+  night_arrival_end: "05:59"
+  midnight_departure_end: "02:59"      # Departures from 00:00 to this time get the C2 flag
+  long_layover_hours: 6                # Single-ticket connection longer than this
+
+# D2. Date windows.
+dates:
+  arrival_search_days: 2               # Days to search for the arrival before a fixed event
+
+# D3. Heuristic triggers.
+triggers:
+  open_jaw_min_km: 150                 # S1: two region airports farther apart than this
+  long_haul_min_km: 3000               # P1: one-way segment longer than this
+
+# P3. Nearby hubs.
+nearby_hubs:
+  min_count: 2
+  max_count: 4
+
+# D5 and D6. Gateways.
+gateways:
+  probe_deals: true                    # Wave 1: best-value places from the region airports
+  probe_max_results: 20                # Number of places to keep from each probe
+  baseline_options_scanned: 10         # Cheapest Wave 1 options to take connection airports from
+  max_distance_ratio: 0.5              # Keep a gateway if (gateway → destination) / (home → destination) is not more than this
+  searches_per_gateway: 2
+  scan_price_per_km: 0.07              # D6: scan gateways if the baseline is more than this per km
+
+# D8. Connection limits and risk flags.
+connections:
+  separate_min_hours: 3                # Less than this: remove the plan
+  separate_min_hours_airport_change: 5 # Less than this with an airport change: remove the plan
+  separate_safe_hours: 12              # More than this, or a night between flights: no flag
+
+# D9. Two airports in one city.
+airports:
+  same_city_max_km: 80
+  transfer_hours: 2
+  transfer_cost_per_traveler: 50       # In config.currency
+
+# D10. Bags.
+bags:
+  unknown_fee_per_bag_per_segment: 60  # In config.currency
+
+# D11. Adjusted cost.
+score:
+  penalty_short_buffer: 75             # For each separate-ticket connection that has a flag
+  penalty_night_arrival: 40            # For each night arrival
+  estimate_uncertainty: 0.15           # Fraction of each estimate to add
+
+# D12. Order and finalists.
+ranking:
+  tie_ratio: 0.03                      # Adjusted costs within this fraction are a tie
+  finalists: 3
+  extra_finalist_ratio: 0.10           # Add one more finalist if within this fraction of the first
+  min_finalists: 2                     # Phase 4a: add plans until this many stay
+
+# D13. Searches with no options.
+retry:
+  max_retries: 1
+  date_shift_days: 1
+
+# D14. Carrier hubs.
+carrier_hub:
+  top_options: 3                       # Look for the hub in this many cheapest gateway → destination options
+  min_searches_left: 2                 # Wave 2 searches that must stay to add the hub
+
+# D15. Next step.
+next_step:
+  close_ratio: 0.05                    # First two finalists within this fraction: search more dates
+  watch_min_days: 60                   # First departure farther than this: watch the price
+
+# Change log. Add one line for each change: date, key, old value → new value, reason.
+# 2026-12-21  all  first defaults

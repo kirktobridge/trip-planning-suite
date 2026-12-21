@@ -2,7 +2,7 @@
 
 This file is a list of patterns that can make a multi-segment trip cheaper or easier. Each entry is a hypothesis. Test it on the trip. Do not use it as a fact.
 
-Rule D3 in `SKILL.md` gives the trigger for each entry.
+Rule D3 in `SKILL.md` gives the trigger for each entry. The numeric values are in `config.yaml`.
 
 Prices and schedules change. The patterns stay true for longer than the examples.
 
@@ -146,7 +146,7 @@ Each entry has an ID. The letter shows the category:
 ### R1. Connections between separate tickets
 
 - **Pattern:** If the first flight is late, no airline must help the traveler.
-- **Prevention:** Keep a buffer of more than 12 hours between the flights. A night between the flights is better. A stopover gives this buffer. Rule D8 in `SKILL.md` gives the limits.
+- **Prevention:** Keep a buffer longer than `config.connections.separate_safe_hours` between the flights. A night between the flights is better. A stopover gives this buffer. Rule D8 in `SKILL.md` gives the limits.
 
 ### R2. A change of airport in one city
 

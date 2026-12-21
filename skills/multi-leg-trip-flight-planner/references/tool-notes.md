@@ -18,6 +18,7 @@ Load these schemas with ToolSearch, all in one call:
 - `search_multi_city_flights`
 - `find_airports`
 - `search_flights_flexible_dates`
+- `find_deals`
 
 ### Allowance
 
@@ -40,6 +41,14 @@ LetsFG counts the allowance in credits. These were the values in 2026-12:
 - To get a confirmed price for a day that is not the cheapest day, search that one date.
 - Set `currency: "USD"` (or the currency of the travelers) on each call.
 - Start searches that do not depend on each other in the same turn. They run at the same time.
+
+### Gateway probes (rule D5)
+
+- Use `find_deals` with `origin` = the destination airport, `month` = the travel month (`YYYY-MM`), and `currency`.
+- It lists the best-value places from that airport, with the best day and an estimated total for the party. The prices are estimates.
+- It does not give the return day. It does not give the airline.
+- The cost of `find_deals` against the allowance is not known (2026-12). Count it as 1 search until you know the cost. Then update this note.
+- `explore_destinations` is a different probe. It needs a `place` (a country, region, or continent). Use it only if `find_deals` gives too few places in the gateway area.
 
 ### Results
 
