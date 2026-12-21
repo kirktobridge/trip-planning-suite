@@ -1,7 +1,6 @@
 """Rule registry: the only map from decision-rule IDs (D1-D15) to code.
 
-Tag each function that applies a rule with @rule("Dn"). `planner.py rules` prints the map,
-and tests/test_consistency.py checks it against the rule list in SKILL.md.
+Tag each function that applies a rule with @rule("Dn"). `planner.py rules` prints the map.
 """
 
 from __future__ import annotations
