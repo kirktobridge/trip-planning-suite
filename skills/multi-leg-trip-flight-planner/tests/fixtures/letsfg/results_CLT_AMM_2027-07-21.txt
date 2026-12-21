@@ -1,0 +1,81 @@
+THE FULL LIST, FOR YOU - the traveller sees only the shortlist card. (Card, say_now and presentation instructions trimmed from this fixture.)
+
+Found 172 offers, cheapest 729 (search_id: ws_03ad7b796e5d46b8)
+Offers below are ordered cheapest first.
+Prices are per person; this search is for 1 traveller.
+USUAL PRICE FOR THIS TRIP: about 1072 USD per person (typical range: 1072 USD-1186 USD) - from the cheapest one-ticket fare on each day within two weeks of these dates, one traveller, the same trip type, priced as LetsFG would sell it. The cheapest offer here, 729 USD per person, is 32% below the usual price.
+
+1. 729 USD — Delta Air Lines — Charlotte (CLT) -> Amman (AMM) — 2 stops in New York (JFK), Riyadh (RUH), 36h26m
+   departs 2027-07-21 6:59 PM arrives 2027-07-23 2:25 PM
+   cabin: Economy
+   vs usual: 32% below the usual price (usual about 1072 USD per person)
+   est. CO2e: about 1500 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   CHEAPEST OFFER ON THIS SEARCH.
+   flights: DL5067, SV22, SV633 | 2 stops JFK (14h49m), RUH (4h50m)
+   bags: Checked bag included; Cabin bag included | fare: Basic Eco
+   leg: {'leg': 'outbound', 'airline': 'Delta Air Lines', 'airline_code': 'DL', 'origin': 'CLT', 'destination': 'AMM', 'departure_time': '2027-07-21T18:59:00', 'arrival_time': '2027-07-23T14:25:00', 'duration_minutes': 2186, 'currency': 'USD'}
+   offer_id: wo_266abd134adb
+   link: https://letsfg.co/en?stage=results&sid=ws_03ad7b796e5d46b8&offer=wo_266abd134adb&cur=USD&via=mcp
+
+2. 729 USD — Delta Air Lines — Charlotte (CLT) -> Amman (AMM) — 2 stops in New York (JFK), Riyadh (RUH), 42h10m
+   departs 2027-07-21 1:15 PM arrives 2027-07-23 2:25 PM
+   cabin: Economy
+   vs usual: 32% below the usual price (usual about 1072 USD per person)
+   est. CO2e: about 1500 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   flights: DL5049, SV22, SV633 | 2 stops JFK (20h38m), RUH (4h50m)
+   bags: Checked bag included; Cabin bag included | fare: Basic Eco
+   leg: {'leg': 'outbound', 'airline': 'Delta Air Lines', 'airline_code': 'DL', 'origin': 'CLT', 'destination': 'AMM', 'departure_time': '2027-07-21T13:15:00', 'arrival_time': '2027-07-23T14:25:00', 'duration_minutes': 2530, 'currency': 'USD'}
+   offer_id: wo_c677b63480ea
+   link: https://letsfg.co/en?stage=results&sid=ws_03ad7b796e5d46b8&offer=wo_c677b63480ea&cur=USD&via=mcp
+
+3. 747 USD — Saudi Airlines — Charlotte (CLT) -> Amman (AMM) — 2 stops in New York (JFK), Jeddah (JED), 23h20m
+   departs 2027-07-21 1:15 PM arrives 2027-07-22 7:35 PM
+   cabin: Economy
+   vs usual: 30% below the usual price (usual about 1072 USD per person)
+   est. CO2e: about 1450 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   flights: SV4306, SV20, SV635 | 2 stops JFK (3h38m), JED (3h50m)
+   bags: Checked bag included; Cabin bag included | fare: Basic Eco
+   leg: {'leg': 'outbound', 'airline': 'Saudi Airlines', 'airline_code': 'SV', 'origin': 'CLT', 'destination': 'AMM', 'departure_time': '2027-07-21T13:15:00', 'arrival_time': '2027-07-22T19:35:00', 'duration_minutes': 1400, 'currency': 'USD'}
+   offer_id: wo_d5d15c9e5d93
+   link: https://letsfg.co/en?stage=results&sid=ws_03ad7b796e5d46b8&offer=wo_d5d15c9e5d93&cur=USD&via=mcp
+
+4. 747 USD — Saudi Airlines — Charlotte (CLT) -> Amman (AMM) — 2 stops in New York (JFK), Jeddah (JED), 30h50m
+   departs 2027-07-21 1:15 PM arrives 2027-07-23 3:05 AM
+   cabin: Economy
+   vs usual: 30% below the usual price (usual about 1072 USD per person)
+   est. CO2e: about 1450 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   flights: SV4306, SV20, SV627 | 2 stops JFK (3h38m), JED (11h25m)
+   bags: Checked bag included; Cabin bag included | fare: Basic Eco
+   leg: {'leg': 'outbound', 'airline': 'Saudi Airlines', 'airline_code': 'SV', 'origin': 'CLT', 'destination': 'AMM', 'departure_time': '2027-07-21T13:15:00', 'arrival_time': '2027-07-23T03:05:00', 'duration_minutes': 1850, 'currency': 'USD'}
+   offer_id: wo_7b2c8af844e3
+   link: https://letsfg.co/en?stage=results&sid=ws_03ad7b796e5d46b8&offer=wo_7b2c8af844e3&cur=USD&via=mcp
+
+5. 761 USD — Delta Air Lines — Charlotte (CLT) -> Amman (AMM) — 2 stops in New York (JFK), Jeddah (JED), 23h20m
+   departs 2027-07-21 1:15 PM arrives 2027-07-22 7:35 PM
+   cabin: Economy
+   vs usual: 29% below the usual price (usual about 1072 USD per person)
+   est. CO2e: about 1450 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   flights: DL5049, SV20, SV635 | 2 stops JFK (3h38m), JED (3h50m)
+   bags: Checked bag included; Cabin bag included | fare: Basic Eco
+   leg: {'leg': 'outbound', 'airline': 'Delta Air Lines', 'airline_code': 'DL', 'origin': 'CLT', 'destination': 'AMM', 'departure_time': '2027-07-21T13:15:00', 'arrival_time': '2027-07-22T19:35:00', 'duration_minutes': 1400, 'currency': 'USD'}
+   offer_id: wo_d6db520e48af
+   link: https://letsfg.co/en?stage=results&sid=ws_03ad7b796e5d46b8&offer=wo_d6db520e48af&cur=USD&via=mcp
+
+ALSO ON THIS SEARCH, ranked below the top 8 but never left out (the cheapest fares, the fastest and the refundable ones, whatever their rank):
+
+9. 1063 USD — American Airlines — Charlotte (CLT) -> Amman (AMM) — 1 stop in Chicago (ORD), 16h34m
+   departs 2027-07-21 4:16 PM arrives 2027-07-22 3:50 PM
+   cabin: Economy
+   vs usual: about the usual price (usual about 1072 USD per person)
+   est. CO2e: about 1290 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   aircraft: 321, 788
+   FASTEST ON THIS SEARCH.
+   flights: AA879, RJ264 | 1 stop ORD (2h21m)
+   bags: Checked bag included; Cabin bag included | fare: ECVALUE
+   leg: {'leg': 'outbound', 'airline': 'American Airlines', 'airline_code': 'AA', 'origin': 'CLT', 'destination': 'AMM', 'departure_time': '2027-07-21T16:16:00', 'arrival_time': '2027-07-22T15:50:00', 'duration_minutes': 994, 'currency': 'USD'}
+   offer_id: wo_af5dbf96732a
+   link: https://letsfg.co/en?stage=results&sid=ws_03ad7b796e5d46b8&offer=wo_af5dbf96732a&cur=USD&via=mcp
+
+WHEN THE TRAVELLER CHOOSES: book only after a clear yes for ONE offer.
+
+1 CHECKED BAG(S) PER TRAVELLER: only 169 of 172 offers state a bag price and there is no basis to estimate the rest, so LetsFG's three compare fares alone.

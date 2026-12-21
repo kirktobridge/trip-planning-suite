@@ -1,0 +1,3 @@
+DAY CHOSEN: Wed 21 Jul. LetsFG priced every day from Tue 20 Jul to Fri 23 Jul on the airline price calendar and Wed 21 Jul came out cheapest, so the full search ran for that day only. Open your message with ONE sentence saying which day you picked and that it was the cheapest in the window. CALENDAR (the airline price calendar's EUR estimate per day, cheapest first - say 'about', never quote it as the price; the real price is the search's): Wed 21 Jul ~575, Tue 20 Jul ~605, Thu 22 Jul ~646, Fri 23 Jul ~675.
+
+{"search_id": "ws_03ad7b796e5d46b8", "status": "running", "offers_so_far": 0, "next_step": "Call get_flight_results with search_id=\"ws_03ad7b796e5d46b8\" now."}

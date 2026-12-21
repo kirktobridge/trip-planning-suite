@@ -1,0 +1,7 @@
+{
+  "summary": "Up to 30 more flight searches are possible right now. Credits: 31.6 of 60, refilling at 60 a day (about 2.5 an hour). Searches in the last 24 hours: 23 (hard cap 300).",
+  "credits": {"now": 31.6, "max": 60.0, "refill_per_day": 60.0, "refill_per_hour": 2.5, "allowance": "standard", "full_again_in": "11 hours 21 minutes"},
+  "searches": {"last_10_minutes": 0, "last_hour": 0, "last_24_hours": 23, "caps": {"per_10_minutes": 30, "per_hour": 90, "per_24_hours": 300}, "last_search_at": "2026-12-20T23:01:44Z"},
+  "paused_until": null,
+  "next_search_possible_in": null
+}

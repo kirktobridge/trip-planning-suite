@@ -1,0 +1,14 @@
+{
+ "home": "CLT",
+ "party": {"adults": 2, "children": 0, "infants": 0},
+ "checked_bags": 1,
+ "currency": "USD",
+ "regions": [
+  {"name": "Jordan", "entry": "AMM", "exit": "AMM", "days": 5},
+  {"name": "Egypt", "entry": "CAI", "exit": "CAI", "days": 11}
+ ],
+ "fixed_events": [{"name": "Jordan tour start", "date": "2027-07-24", "region": 0}],
+ "preferred_gateways": [],
+ "gateway_probe_places": ["Europe"],
+ "user_values": {"defaults.separate_tickets_acceptable": true}
+}

@@ -1,0 +1,60 @@
+THE FULL LIST, FOR YOU - the traveller sees only the shortlist card. (Card, say_now and presentation instructions trimmed from this fixture.)
+
+Found 157 offers, cheapest 887 (search_id: ws_a7338e18fef54c32)
+Offers below are ordered cheapest first.
+Prices are per person; this search is for 1 traveller.
+USUAL PRICE FOR THIS TRIP: about 798 USD per person (typical range: 798 USD-939 USD) - from the cheapest one-ticket fare on each day within two weeks of these dates, one traveller, the same trip type, priced as LetsFG would sell it. The cheapest offer here, 887 USD per person, is 11% above the usual price.
+
+1. 887 USD — Qatar Airways — Cairo (CAI) -> Charlotte (CLT) — 2 stops in Doha (DOH), Dulles (IAD), 28h15m
+   departs 2027-08-08 12:40 AM arrives 2027-08-08 9:55 PM
+   cabin: Economy
+   vs usual: 11% above the usual price (usual about 798 USD per person)
+   est. CO2e: about 1630 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   CHEAPEST OFFER ON THIS SEARCH.
+   flights: QR1306, QR707, QR2500 | 2 stops DOH (4h25m), IAD (4h42m)
+   bags: Checked bag included; Cabin bag included | fare: Economy Convenience
+   leg: {'leg': 'outbound', 'airline': 'Qatar Airways', 'airline_code': 'QR', 'origin': 'CAI', 'destination': 'CLT', 'departure_time': '2027-08-08T00:40:00', 'arrival_time': '2027-08-08T21:55:00', 'duration_minutes': 1695, 'currency': 'USD'}
+   offer_id: wo_07d92c1cc888
+   link: https://letsfg.co/en?stage=results&sid=ws_a7338e18fef54c32&offer=wo_07d92c1cc888&cur=USD&via=mcp
+
+2. 941 USD — Qatar Airways — Cairo (CAI) -> Charlotte (CLT) — 2 stops in Doha (DOH), New York (JFK), 30h59m
+   departs 2027-08-08 2:10 PM arrives 2027-08-09 2:09 PM
+   cabin: Economy
+   vs usual: 18% above the usual price (usual about 798 USD per person)
+   est. CO2e: about 1630 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   aircraft: 77W, 738
+   flights: QR1304, QR703, AA446 | 2 stops DOH (8h30m), JFK (3h10m)
+   bags: Checked bag included; Cabin bag included | fare: 3
+   leg: {'leg': 'outbound', 'airline': 'Qatar Airways', 'airline_code': 'QR', 'origin': 'CAI', 'destination': 'CLT', 'departure_time': '2027-08-08T14:10:00', 'arrival_time': '2027-08-09T14:09:00', 'duration_minutes': 1859, 'currency': 'USD'}
+   offer_id: wo_0218632c9afe
+   link: https://letsfg.co/en?stage=results&sid=ws_a7338e18fef54c32&offer=wo_0218632c9afe&cur=USD&via=mcp
+
+3. 945 USD — Qatar Airways — Cairo (CAI) -> Charlotte (CLT) — 2 stops in Doha (DOH), New York (JFK), 24h16m
+   departs 2027-08-08 2:15 AM arrives 2027-08-08 7:31 PM
+   cabin: Economy
+   vs usual: 18% above the usual price (usual about 798 USD per person)
+   est. CO2e: about 1630 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   aircraft: 788, 77W, 319
+   flights: QR1310, QR701, QR2755 | 2 stops DOH (2h55m), JFK (1h51m)
+   bags: Checked bag included; Cabin bag included | fare: ECONVENIEN
+   leg: {'leg': 'outbound', 'airline': 'Qatar Airways', 'airline_code': 'QR', 'origin': 'CAI', 'destination': 'CLT', 'departure_time': '2027-08-08T02:15:00', 'arrival_time': '2027-08-08T19:31:00', 'duration_minutes': 1456, 'currency': 'USD'}
+   offer_id: wo_71bdb6101019
+   link: https://letsfg.co/en?stage=results&sid=ws_a7338e18fef54c32&offer=wo_71bdb6101019&cur=USD&via=mcp
+
+ALSO ON THIS SEARCH, ranked below the top 4 but never left out (the cheapest fares, the fastest and the refundable ones, whatever their rank):
+
+5. 2219 USD — Egyptair — Cairo (CAI) -> Charlotte (CLT) — 1 stop in Chicago (ORD), 16h23m
+   departs 2027-08-08 12:50 AM arrives 2027-08-08 10:13 AM
+   cabin: Economy
+   vs usual: 178% above the usual price (usual about 798 USD per person)
+   est. CO2e: about 1280 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   FASTEST ON THIS SEARCH.
+   flights: MS947, UA1846 | 1 stop ORD (1h55m)
+   bags: Checked bag included; Cabin bag included | fare: Economy
+   leg: {'leg': 'outbound', 'airline': 'Egyptair', 'airline_code': 'MS', 'origin': 'CAI', 'destination': 'CLT', 'departure_time': '2027-08-08T00:50:00', 'arrival_time': '2027-08-08T10:13:00', 'duration_minutes': 983, 'currency': 'USD'}
+   offer_id: wo_0d1e70147042
+   link: https://letsfg.co/en?stage=results&sid=ws_a7338e18fef54c32&offer=wo_0d1e70147042&cur=USD&via=mcp
+
+WHEN THE TRAVELLER CHOOSES: book only after a clear yes for ONE offer.
+
+1 CHECKED BAG(S) PER TRAVELLER: only 150 of 157 offers state a bag price and there is no basis to estimate the rest, so LetsFG's three compare fares alone.

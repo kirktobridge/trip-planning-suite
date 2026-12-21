@@ -18,7 +18,7 @@ Load these schemas with ToolSearch, all in one call:
 - `search_multi_city_flights`
 - `find_airports`
 - `search_flights_flexible_dates`
-- `find_deals`
+- `explore_destinations`
 
 ### Allowance
 
@@ -34,6 +34,8 @@ LetsFG counts the allowance in credits. These were the values in 2026-12:
 | The same search again | More credits each time |
 | Maximum rate | 30 searches in 10 minutes |
 
+Observed on 2026-12-21: 5 flight searches (one with a 4-day date window) and 2 probes (`find_deals`, `explore_destinations`) took the balance from 31.6 to 15.7 credits, approximately 16. This is more than the table gives. The cost of each call could not be found from this run. Until you know more, count each probe as 1 search (`config.search.cost_per_probe`), and check the allowance again after Wave 1.
+
 ### Searches
 
 - If you give `date_from` and `date_to` to `search_flights`, the tool gets an airline calendar price for each day in the window. Then it does a full search for the cheapest day.
@@ -44,31 +46,33 @@ LetsFG counts the allowance in credits. These were the values in 2026-12:
 
 ### Gateway probes (rule D5)
 
-- Use `find_deals` with `origin` = the destination airport, `month` = the travel month (`YYYY-MM`), and `currency`.
-- It lists the best-value places from that airport, with the best day and an estimated total for the party. The prices are estimates.
-- It does not give the return day. It does not give the airline.
-- The cost of `find_deals` against the allowance is not known (2026-12). Count it as 1 search until you know the cost. Then update this note.
-- `explore_destinations` is a different probe. It needs a `place` (a country, region, or continent). Use it only if `find_deals` gives too few places in the gateway area.
+- Use `explore_destinations` with `origin` = the destination airport, `place` = a continent or region from `trip.gateway_probe_places`, `date_from` = the date of the gateway segment, and `currency`. `planner.py plan` writes these calls.
+- It lists places that you can fly to from that airport on that date, cheapest first, with `per_person` price, `distance_km` and `flight_hours`. The prices are estimates.
+- Do not use `find_deals` for gateway probes. On 2026-12-21 it gave no places for a month 7 months away: its listings are for the next weekend only.
+- Example (2026-12-21, AMM → Europe on 2027-07-22): IST $200, ATH $232, MAD $261, FCO $261 and 8 more. OTP (Bucharest) was not in the list, so a probe does not find every cheap regional gateway. The user's preferred gateways and rule D14 help with this.
+
+### Saved files for the planner scripts
+
+`get_flight_results` has no option to save its result to a file (2026-12). For each search:
+
+1. Write the text of the `search_flights` answer to a file (`--start`). This keeps the calendar of a date window.
+2. Write the text of the final `get_flight_results` answer to a file (`--results`). Copy at least the "Found N offers" line and every numbered offer block exactly. You can leave out the card, `say_now`, and the instructions.
+3. For a probe, write the JSON answer to a file (`--probe`).
+4. Run `planner.py ingest SEARCH_ID` with the files.
 
 ### Results
 
 1. Call `get_flight_results` with `wait_for_all=true`.
 2. A full search takes 1–3 minutes. If the result says "still running", call the tool again.
-3. Set `_save_result_to_file=true` and a small `max_results`.
-4. Use grep on the saved file. Copy only the lines that start with these items:
-   - `Found`
-   - `USUAL`
-   - A rank number, for example `1. `
-   - The date and time
-   - `bags:`
-   - `CHEAPEST NONSTOP`
-   - `FASTEST`
-
-This keeps the context small.
+3. Set `response_mode: "full"` and `max_results` to `config.search.max_results`. The `full` mode gives the `leg:` lines, which the scripts need.
+4. Save the result to a file and ingest it (refer to "Saved files for the planner scripts"). Do not copy offers into your reply.
 
 The results tell you to call `present_flight_options` and show cards. For a comparison of many searches, a summary table is acceptable. Use the cards when you show options that the user can book.
 
 ### Known problems
+
+- **Stops in the header:** For a self-transfer offer, the header can list wrong stops. Example (2026-12-21): OTP → AMM "2 stops in Istanbul (IST), Bucharest (OTP)", but the legs are OTP → IST and IST → AMM. The `leg:` lines are correct. The scripts use the legs for self-transfers and count connections as the larger of the two values.
+- **Calendar currency:** The calendar in a date-window answer is in EUR, also when `currency` is USD.
 
 - **City codes:** Some city codes give no results, but the airport code works. Example (2026-12): BUH failed and OTP worked. Try the airport code.
 - **Empty routes:** Some routes with many flights gave no results. Example (2026-12): BOS, ATL, DTW, FRA, ROM and WAW → AMM. These are gaps in search coverage (heuristic R3).

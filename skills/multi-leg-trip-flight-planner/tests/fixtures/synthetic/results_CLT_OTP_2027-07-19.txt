@@ -1,0 +1,20 @@
+SYNTHETIC FIXTURE: written by hand in the LetsFG format for the end-to-end test. Not real prices.
+
+Found 60 offers, cheapest 455 (search_id: ws_synthetic_clt_otp)
+Offers below are ordered cheapest first.
+
+1. 455 USD — Lufthansa — Charlotte (CLT) -> Bucharest (OTP) — 1 stop in Munich (MUC), 13h05m
+   departs 2027-07-19 5:30 PM arrives 2027-07-20 1:35 PM
+   cabin: Economy
+   flights: LH429, LH1658 | 1 stop MUC (1h50m)
+   bags: Checked bag included; Cabin bag included | fare: Economy Classic
+   leg: {'leg': 'outbound', 'airline': 'Lufthansa', 'airline_code': 'LH', 'origin': 'CLT', 'destination': 'OTP', 'departure_time': '2027-07-19T17:30:00', 'arrival_time': '2027-07-20T13:35:00', 'duration_minutes': 785, 'currency': 'USD'}
+   offer_id: wo_syn_lh429
+
+2. 470 USD — Lufthansa — Charlotte (CLT) -> Bucharest (OTP) — 1 stop in Frankfurt (FRA), 13h40m
+   departs 2027-07-21 5:00 PM arrives 2027-07-22 1:40 PM
+   cabin: Economy
+   flights: LH427, LH1420 | 1 stop FRA (2h05m)
+   bags: Checked bag included; Cabin bag included | fare: Economy Classic
+   leg: {'leg': 'outbound', 'airline': 'Lufthansa', 'airline_code': 'LH', 'origin': 'CLT', 'destination': 'OTP', 'departure_time': '2027-07-21T17:00:00', 'arrival_time': '2027-07-22T13:40:00', 'duration_minutes': 820, 'currency': 'USD'}
+   offer_id: wo_syn_lh427

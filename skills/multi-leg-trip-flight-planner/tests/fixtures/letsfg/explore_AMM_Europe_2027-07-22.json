@@ -1,0 +1,150 @@
+{
+ "places_id": "pl_WyJBTU0iLCJjb250aW5lbnQ6ZXVyb3BlIiwiMjAyNy0wNy0yMiIsIiIsMSwwLDAsIlVTRCJd",
+ "place": "Europe",
+ "origin": "AMM",
+ "dates": {
+  "depart": "2027-07-22",
+  "return": null
+ },
+ "party": {
+  "adults": 1,
+  "children": 0,
+  "infants": 0
+ },
+ "destinations": [
+  {
+   "iata": "IST",
+   "city": "Istanbul",
+   "country": "Türkiye",
+   "total": 200,
+   "per_person": 200,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 1244,
+   "flight_hours": 2.1
+  },
+  {
+   "iata": "ATH",
+   "city": "Athens",
+   "country": "Greece",
+   "total": 232,
+   "per_person": 232,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 1297,
+   "flight_hours": 2.1
+  },
+  {
+   "iata": "MAD",
+   "city": "Madrid",
+   "country": "Spain",
+   "total": 261,
+   "per_person": 261,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 3653,
+   "flight_hours": 5.1
+  },
+  {
+   "iata": "FCO",
+   "city": "Rome",
+   "country": "Italy",
+   "total": 261,
+   "per_person": 261,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 2382,
+   "flight_hours": 3.5
+  },
+  {
+   "iata": "FRA",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "total": 271,
+   "per_person": 271,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 3045,
+   "flight_hours": 4.3
+  },
+  {
+   "iata": "ZRH",
+   "city": "Zurich",
+   "country": "Switzerland",
+   "total": 276,
+   "per_person": 276,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 2906,
+   "flight_hours": 4.1
+  },
+  {
+   "iata": "CDG",
+   "city": "Paris",
+   "country": "France",
+   "total": 287,
+   "per_person": 287,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 3381,
+   "flight_hours": 4.7
+  },
+  {
+   "iata": "AMS",
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "total": 290,
+   "per_person": 290,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 3402,
+   "flight_hours": 4.8
+  },
+  {
+   "iata": "LIS",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "total": 290,
+   "per_person": 290,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 4130,
+   "flight_hours": 5.7
+  },
+  {
+   "iata": "LHR",
+   "city": "London Heathrow",
+   "country": "United Kingdom",
+   "total": 294,
+   "per_person": 294,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 3683,
+   "flight_hours": 5.1
+  },
+  {
+   "iata": "WAW",
+   "city": "Warsaw",
+   "country": "Poland",
+   "total": 364,
+   "per_person": 364,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 2579,
+   "flight_hours": 3.7
+  },
+  {
+   "iata": "DUB",
+   "city": "Dublin",
+   "country": "Ireland",
+   "total": 369,
+   "per_person": 369,
+   "currency": "USD",
+   "exact_dates": true,
+   "distance_km": 4127,
+   "flight_hours": 5.7
+  }
+ ],
+ "no_fare_found": [],
+ "prices_are": "ECONOMY estimates from a quick check, for the whole party (seats: adults + children), cheapest first; exact_dates=false means the cheapest day near the dates; flight_hours is nonstop flying time, roughly."
+}

@@ -1,0 +1,6 @@
+say_now:
+✓ Checking the airlines' own fares · 1m 09s
+
+PRINT `say_now` ABOVE TO THE TRAVELLER NOW, exactly as written (what LetsFG has checked so far), before you do anything else.
+
+No flights found for this route and date (search ws_7671548584de4790, status completed). Tell the traveller plainly what was missing (this route, this date, and any filter they asked for), then offer the closest alternatives in one question: the days around it (search_flights_flexible_dates) or a nearby airport. Do not call the search done or successful, and do not invent a closest flight.

@@ -48,6 +48,13 @@ times:
 # D2. Date windows.
 dates:
   arrival_search_days: 2               # Days to search for the arrival before a fixed event
+  max_journey_days: 2                  # A long one-way journey can take up to this many calendar days
+
+# Search calls that the scripts write.
+search:
+  max_results: 10                      # max_results for each get_flight_results call
+  cost_per_search: 1                   # Budget units for one flight search
+  cost_per_probe: 1                    # Budget units for one probe (true cost not known; refer to tool-notes.md)
 
 # D3. Heuristic triggers.
 triggers:
@@ -61,7 +68,7 @@ nearby_hubs:
 
 # D5 and D6. Gateways.
 gateways:
-  probe_deals: true                    # Wave 1: best-value places from the region airports
+  probe_enabled: true                  # Wave 1: probe the places with cheap flights from each destination airport
   probe_max_results: 20                # Number of places to keep from each probe
   baseline_options_scanned: 10         # Cheapest Wave 1 options to take connection airports from
   max_distance_ratio: 0.5              # Keep a gateway if (gateway → destination) / (home → destination) is not more than this
@@ -90,6 +97,10 @@ score:
   penalty_night_arrival: 40            # For each night arrival
   estimate_uncertainty: 0.15           # Fraction of each estimate to add
 
+# Phase 3. Plan building.
+build:
+  top_per_slot: 5                      # Keep this many best routes for each part of the trip before combining
+
 # D12. Order and finalists.
 ranking:
   tie_ratio: 0.03                      # Adjusted costs within this fraction are a tie
@@ -114,3 +125,4 @@ next_step:
 
 # Change log. Add one line for each change: date, key, old value → new value, reason.
 # 2026-12-21  all  first defaults
+# 2026-12-21  dates.max_journey_days, search.*, build.top_per_slot  added for the planner scripts

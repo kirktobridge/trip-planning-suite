@@ -1,0 +1,20 @@
+SYNTHETIC FIXTURE: written by hand in the LetsFG format for the end-to-end test. Not real prices.
+
+Found 40 offers, cheapest 150 (search_id: ws_synthetic_amm_cai)
+Offers below are ordered cheapest first.
+
+1. 150 USD — Royal Jordanian — Amman (AMM) -> Cairo (CAI) — nonstop, 1h30m
+   departs 2027-07-28 9:00 AM arrives 2027-07-28 9:30 AM
+   cabin: Economy
+   flights: RJ501 | nonstop
+   bags: Checked bag included; Cabin bag included | fare: Economy
+   leg: {'leg': 'outbound', 'airline': 'Royal Jordanian', 'airline_code': 'RJ', 'origin': 'AMM', 'destination': 'CAI', 'departure_time': '2027-07-28T09:00:00', 'arrival_time': '2027-07-28T09:30:00', 'duration_minutes': 90, 'currency': 'USD'}
+   offer_id: wo_syn_rj501
+
+2. 180 USD — Egyptair — Amman (AMM) -> Cairo (CAI) — nonstop, 1h25m
+   departs 2027-07-28 11:30 PM arrives 2027-07-28 11:55 PM
+   cabin: Economy
+   flights: MS704 | nonstop
+   bags: Cabin bag included
+   leg: {'leg': 'outbound', 'airline': 'Egyptair', 'airline_code': 'MS', 'origin': 'AMM', 'destination': 'CAI', 'departure_time': '2027-07-28T23:30:00', 'arrival_time': '2027-07-28T23:55:00', 'duration_minutes': 85, 'currency': 'USD'}
+   offer_id: wo_syn_ms704
