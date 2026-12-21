@@ -11,6 +11,7 @@ Each fact has one home. Change it there and link to it; do not copy it.
 | Facts about a search tool | `skills/<skill>/references/tools/<tool>/behavior.md` |
 | How the planner uses a search tool | `skills/<skill>/references/tools/<tool>/usage.md` |
 | Routing and pricing patterns | `skills/<skill>/references/heuristics.md` |
+| Session history: what changed and why | `journal/` (one file per session, linking to the homes above) |
 
 ## Rules for this repo
 
