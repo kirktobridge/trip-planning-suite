@@ -1,6 +1,8 @@
 # Routing and pricing heuristics
 
-This file is a list of patterns that can make a multi-segment trip cheaper or easier. Each entry is a hypothesis. Test it on the trip. Do not use it as a rule.
+This file is a list of patterns that can make a multi-segment trip cheaper or easier. Each entry is a hypothesis. Test it on the trip. Do not use it as a fact.
+
+Rule D3 in `SKILL.md` gives the trigger for each entry.
 
 Prices and schedules change. The patterns stay true for longer than the examples.
 
@@ -109,7 +111,7 @@ Each entry has an ID. The letter shows the category:
 
 - **Pattern:** The cheapest fares often do not include bags (basic or light fares). If the travelers need checked bags, a full-service fare can be cheaper in total.
 - **Use when:** The travelers need checked bags.
-- **Test:** Add the bag fee of each airline before you compare the plans.
+- **Test:** Add the bag fee of each airline before you compare the plans. If the fee is unknown, use rule D10 in `SKILL.md`.
 
 ### P5. Estimates are not confirmed prices
 
@@ -144,14 +146,14 @@ Each entry has an ID. The letter shows the category:
 ### R1. Connections between separate tickets
 
 - **Pattern:** If the first flight is late, no airline must help the traveler.
-- **Prevention:** Keep a buffer of half a day or more between the flights. A night between the flights is better. A stopover gives this buffer.
+- **Prevention:** Keep a buffer of more than 12 hours between the flights. A night between the flights is better. A stopover gives this buffer. Rule D8 in `SKILL.md` gives the limits.
 
 ### R2. A change of airport in one city
 
 - **Pattern:** A cheap plan can arrive at one airport and leave from a different airport in the same city. Examples: IST and SAW, JFK and LGA, LHR and STN.
-- **Prevention:** Add the time and cost to go between the airports.
+- **Prevention:** Add the time and cost to go between the airports. Rule D9 in `SKILL.md` gives the default values.
 
 ### R3. Gaps in search coverage
 
 - **Pattern:** If a search gives no results on a route that clearly has flights, the search failed. It does not show that there are no flights.
-- **Prevention:** Try the search one more time with a different airport code or date. If it fails again, report it to the user as a gap.
+- **Prevention:** Try the search one more time with a different airport code or date (rule D13 in `SKILL.md`). If it fails again, report it to the user as a gap.
