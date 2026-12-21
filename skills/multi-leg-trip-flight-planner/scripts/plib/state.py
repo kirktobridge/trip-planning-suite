@@ -8,6 +8,22 @@ from typing import Any
 
 SCHEMA_VERSION = 1
 
+# The keys of the trip input (documented in references/state-schema.md).
+TRIP_INPUT_KEYS = (
+    "home", "nearby_hubs", "party", "checked_bags", "currency", "regions", "fixed_events",
+    "start_date", "travel_window", "preferred_gateways", "gateway_probe_places", "user_values",
+    "extra_airports",
+)
+REQUIRED_TRIP_KEYS = ("home", "regions")
+
+
+def check_trip_input(trip: dict[str, Any]) -> None:
+    unknown = sorted(set(trip) - set(TRIP_INPUT_KEYS))
+    missing = [k for k in REQUIRED_TRIP_KEYS if k not in trip]
+    if unknown or missing:
+        raise ValueError(f"trip input: unknown keys {unknown}, missing keys {missing} "
+                         "(refer to references/state-schema.md)")
+
 
 def new_state(trip: dict[str, Any]) -> dict[str, Any]:
     return {

@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 
 from .config import Config
+from .registry import rule
 from .geo import Airports, UnknownAirport
 
 # ---------------------------------------------------------------- helpers
@@ -52,6 +53,7 @@ def in_time_range(t: str, start: str, end: str) -> bool:
 # ---------------------------------------------------------------- D1, budget
 
 
+@rule("D1")
 def d1_limits(cfg: Config, trip: dict) -> dict:
     """D1. Merge the user's values with config.defaults. Record which defaults were used."""
     defaults = cfg.section("defaults")
@@ -89,6 +91,7 @@ def spent(state: dict, wave: str) -> float:
 # ---------------------------------------------------------------- D2
 
 
+@rule("D2")
 def d2_segments(cfg: Config, trip: dict, airports: Airports) -> tuple[list[dict], list[str]]:
     """D2. Date the segments. Returns (segments, problems)."""
     problems: list[str] = []
@@ -154,6 +157,7 @@ def d2_segments(cfg: Config, trip: dict, airports: Airports) -> tuple[list[dict]
 # ---------------------------------------------------------------- D3
 
 
+@rule("D3")
 def d3_heuristics(cfg: Config, state: dict, airports: Airports) -> list[dict]:
     """D3. Heuristics whose trigger is true from the trip shape (before any search)."""
     trip, limits = state["trip"], state["limits"]
@@ -209,6 +213,7 @@ def _window_args(frm: str, to: str, date_from: str, date_to: str) -> dict:
     return args
 
 
+@rule("D4")
 def d4_wave1(cfg: Config, state: dict) -> list[dict]:
     """D4. Wave 1: baselines, nearby-hub fares, internal segments, gateway probes."""
     trip = state["trip"]
@@ -242,6 +247,7 @@ def d4_wave1(cfg: Config, state: dict) -> list[dict]:
 CUT_ORDER = ["gateway", "day_test", "direction_test"]
 
 
+@rule("D7")
 def d7_cut(state: dict, wave: str) -> list[str]:
     """D7. Cut planned searches in a wave until the wave fits its share. Returns cut ids."""
     units = state["budget"]["units"]["wave" + wave[0]]
@@ -264,6 +270,7 @@ def d7_cut(state: dict, wave: str) -> list[str]:
 # ---------------------------------------------------------------- ingest
 
 
+@rule("D8")
 def option_filters(cfg: Config, state: dict, seg: dict, opt: dict) -> list[str]:
     """Hard limits that remove one option (Phase 2 step 6). Returns the reasons."""
     limits = state["limits"]
@@ -356,6 +363,7 @@ def ingest_results(cfg: Config, state: dict, search: dict, parsed: dict, start: 
     return summary
 
 
+@rule("D9")
 def same_city(cfg: Config, airports: Airports, a: str, b: str) -> bool:
     """D9. Same city code, or closer than config.airports.same_city_max_km."""
     if a == b:
@@ -368,6 +376,7 @@ def same_city(cfg: Config, airports: Airports, a: str, b: str) -> bool:
         return False
 
 
+@rule("D13")
 def d13_retry(cfg: Config, state: dict, search: dict, airports: Airports) -> str | None:
     """D13. Plan one more try of an empty search, or record a gap."""
     tries = search.get("retries", 0)
@@ -428,6 +437,7 @@ def good_options(state: dict, purpose: str, segment: str | None = None) -> list[
             and (segment is None or o["segment"] == segment)]
 
 
+@rule("D6")
 def d6_gateway_scan(cfg: Config, state: dict, airports: Airports) -> dict:
     """D6. Decide per direction if the gateway scan is worth doing."""
     limits = state["limits"]
@@ -454,6 +464,7 @@ def d6_gateway_scan(cfg: Config, state: dict, airports: Airports) -> dict:
     return result
 
 
+@rule("D5")
 def d5_candidates(cfg: Config, state: dict, airports: Airports, seg_id: str) -> dict:
     """D5. Ordered gateway candidates for one direction (before the N cut)."""
     trip = state["trip"]
@@ -535,6 +546,7 @@ def gateway_searches(cfg: Config, state: dict, seg_id: str, g: str) -> list[dict
     return new
 
 
+@rule("D4")
 def plan_wave2(cfg: Config, state: dict) -> dict:
     """Step 2b: D6, D5, and the Wave 2 search list (with D7)."""
     airports = airports_for(state)
@@ -576,6 +588,7 @@ def plan_wave2(cfg: Config, state: dict) -> dict:
     return out
 
 
+@rule("D14")
 def d14_carrier_hubs(cfg: Config, state: dict) -> list[dict]:
     """D14. After Wave 2: add a carrier hub as a gateway if it shows up in cheap gateway → destination fares."""
     airports = airports_for(state)

@@ -15,6 +15,7 @@ Usage (all commands take --state PATH, the trip state file):
   planner.py report                    # Table and notes for the deliverable
   planner.py airport-add CODE LAT LON [--city CITY] [--name NAME]
   planner.py status
+  planner.py rules                     # Which code applies each decision rule (no --state needed)
 
 Every command prints JSON or Markdown to stdout and saves the state file.
 """
@@ -81,6 +82,10 @@ def wave_summary(state: dict, wave: str) -> list[dict]:
 
 def cmd_init(a, st_path: Path) -> None:
     trip = json.loads(Path(a.trip).read_text(encoding="utf-8"))
+    try:
+        S.check_trip_input(trip)
+    except ValueError as e:
+        sys.exit(str(e))
     state = S.new_state(trip)
     cfg = D.config_for(state)
     state["limits"] = D.d1_limits(cfg, trip)
@@ -227,6 +232,12 @@ def cmd_airport_add(a, st_path: Path) -> None:
     out({"added": a.code})
 
 
+def cmd_rules(a, st_path: Path | None) -> None:
+    from plib.registry import RULES
+    order = sorted(RULES, key=lambda r: int(r[1:]))
+    out({r: RULES[r] for r in order})
+
+
 def cmd_status(a, st_path: Path) -> None:
     state = S.load(st_path)
     by = {}
@@ -240,7 +251,7 @@ def cmd_status(a, st_path: Path) -> None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--state", required=True, help="path of the trip state file (JSON)")
+    ap.add_argument("--state", help="path of the trip state file (JSON); every command but 'rules' needs it")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init")
     p.add_argument("--trip", required=True)
@@ -269,9 +280,12 @@ def main(argv=None) -> None:
     p.add_argument("--city")
     p.add_argument("--name")
     sub.add_parser("status")
+    sub.add_parser("rules")
     a = ap.parse_args(argv)
+    if a.cmd != "rules" and not a.state:
+        ap.error("--state is required")
     handler = globals()["cmd_" + a.cmd.replace("-", "_")]
-    handler(a, Path(a.state))
+    handler(a, Path(a.state) if a.state else None)
 
 
 if __name__ == "__main__":

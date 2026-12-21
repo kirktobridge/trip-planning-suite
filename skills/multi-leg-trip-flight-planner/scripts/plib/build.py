@@ -6,6 +6,7 @@ import itertools
 from datetime import date, datetime, timedelta
 
 from .config import Config
+from .registry import rule
 from .geo import Airports
 from .rules import (airports_for, d, good_options, hhmm, in_time_range, is_midnight_departure,
                     is_night_arrival, option_by_id, same_city, travelers)
@@ -18,6 +19,7 @@ def _dt(s: str) -> datetime:
 # ---------------------------------------------------------------- per-option costs
 
 
+@rule("D10")
 def bag_fee(cfg: Config, state: dict, opt: dict) -> tuple[float, bool]:
     """P4 and D10. Bag fee for one traveler on one option, and whether it is an estimate."""
     bags = state["limits"]["checked_bags_per_traveler"]
@@ -26,6 +28,7 @@ def bag_fee(cfg: Config, state: dict, opt: dict) -> tuple[float, bool]:
     return float(cfg("bags.unknown_fee_per_bag_per_segment") * bags), True
 
 
+@rule("D8")
 def option_flags(cfg: Config, opt: dict) -> dict:
     """D8 flags that one option carries by itself."""
     f = {"short_buffers": 0, "night_arrivals": 0, "flags": [], "remove": []}
@@ -85,6 +88,7 @@ def _add_option(cfg: Config, state: dict, route: dict, opt: dict) -> None:
     route["remove"] += f["remove"]
 
 
+@rule("D8", "D9")
 def _junction(cfg: Config, state: dict, airports: Airports, route: dict, a: dict, b: dict) -> bool:
     """D8 and D9 for the change between two separate tickets a → b. False if b cannot follow a."""
     limits = state["limits"]
@@ -178,6 +182,7 @@ def build_routes(cfg: Config, state: dict) -> dict[str, list[dict]]:
 # ---------------------------------------------------------------- D11, D12
 
 
+@rule("D11")
 def partial_cost(cfg: Config, state: dict, r: dict) -> float:
     """D11 for one route, without the '− fastest plan' constant (it is the same for all plans)."""
     tv = state["limits"]["time_value_per_traveler_per_hour"]
@@ -198,6 +203,7 @@ def leave_days(start: date, end: date) -> int:
     return n
 
 
+@rule("D11")
 def build_plans(cfg: Config, state: dict) -> dict:
     """Phase 3: combine routes into plans, score them (D11), order them and choose finalists (D12)."""
     slots = build_routes(cfg, state)
@@ -265,6 +271,7 @@ def plan_name(routes) -> str:
     return "; ".join(parts)
 
 
+@rule("D12")
 def d12_order(cfg: Config, plans: list[dict]) -> list[dict]:
     """D12 steps 1-2. Order by adjusted cost; inside a tie band, by separate tickets, hours, price."""
     plans = sorted(plans, key=lambda p: p["adjusted_cost"])
@@ -280,6 +287,7 @@ def d12_order(cfg: Config, plans: list[dict]) -> list[dict]:
     return out
 
 
+@rule("D12")
 def d12_finalists(cfg: Config, ranked: list[dict]) -> list[dict]:
     n = cfg("ranking.finalists")
     fin = ranked[:n]
@@ -304,6 +312,7 @@ def ensure_min_finalists(cfg: Config, state: dict) -> list[dict]:
 # ---------------------------------------------------------------- D15
 
 
+@rule("D15")
 def d15_next_step(cfg: Config, state: dict, today: date) -> str:
     fin = state["finalists"]
     if not fin:
