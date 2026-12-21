@@ -33,7 +33,9 @@ LetsFG counts the allowance in credits. `get_search_allowance` gave these values
 | Maximum rate | 30 searches in 10 minutes |
 | `get_flight_results` | No credits |
 
-On 2026-12-21, 5 flight searches (one with a 4-day date window) and 2 probes (`find_deals`, `explore_destinations`) took the balance from 31.6 to 15.7 credits, approximately 16. This is more than the table gives. The cost of each call is not known.
+On 2026-12-21, 5 flight searches (one with a 4-day date window) and 2 probes (`find_deals`, `explore_destinations`) took the balance from 31.6 to 15.7 credits, approximately 16. This is more than the table gives.
+
+On 2026-12-21 (later), 1 flight search (2 adults, one date) and 1 `explore_destinations` probe took the balance from 55.9 to 54.9 credits. The search count went up by 1 only. So the probe used approximately no credits. This is one observation.
 
 ## Searches
 
