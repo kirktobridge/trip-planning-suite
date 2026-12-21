@@ -76,3 +76,28 @@ def test_probe_explore(fix):
 def test_probe_find_deals_empty(fix):
     p = P.parse_probe(read(fix, "find_deals_AMM_2027-07.json"))
     assert p["source"] == "find_deals" and p["places"] == []
+
+
+def test_summary_mode_infers_self_transfer(fix):
+    """Summary mode (the default in config) has no leg lines; the parser still reads every offer."""
+    full = P.parse_results(read(fix, "results_OTP_AMM_2027-07-22.txt"))
+    summ = P.parse_results(read(fix, "results_OTP_AMM_2027-07-22_summary.txt"))
+    assert summ["status"] == "ok" and summ["found"] == 125
+    assert [o["price"] for o in summ["offers"]] == [174, 209, 211, 248]
+    for key in ("depart", "arrive", "duration_min", "stops", "bags_checked_included", "offer_id"):
+        assert summ["offers"][0][key] == full["offers"][0][key]
+    split = summ["offers"][0]
+    assert split["legs"] == []
+    # The longest layover (OTP, 4h55m) is taken as the change of ticket; in full mode it is IST, 4h15m.
+    assert split["self_transfers"] == [{"arrive_airport": "OTP", "depart_airport": "OTP", "arrive": None,
+                                        "depart": None, "gap_min": 295, "inferred": True}]
+
+
+def test_party_of_two_prices_are_per_person(fix):
+    """Captured by the wave subagent on 2026-12-21: 2 adults change the offer header."""
+    r = P.parse_results(read(fix, "results_CAI_OTP_2027-08-09_2adults_summary.txt"))
+    assert r["status"] == "ok" and r["found"] == 170
+    assert [o["price"] for o in r["offers"]] == [192, 196, 219, 244, 266]
+    assert r["offers"][0]["party_total"] == 384
+    assert r["offers"][0]["airline"] == "Sky Express"
+    assert r["offers"][2]["stops"] == [] and r["offers"][2]["duration_min"] == 170

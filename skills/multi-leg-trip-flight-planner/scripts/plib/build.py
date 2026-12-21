@@ -32,7 +32,7 @@ def option_flags(cfg: Config, opt: dict) -> dict:
     lo, safe = cfg("connections.separate_min_hours") * 60, cfg("connections.separate_safe_hours") * 60
     for st in opt.get("self_transfers", []):
         gap = st["gap_min"]
-        night_between = st["arrive"][:10] != st["depart"][:10]
+        night_between = bool(st["arrive"] and st["depart"] and st["arrive"][:10] != st["depart"][:10])
         if st["arrive_airport"] != st["depart_airport"] and gap < cfg("connections.separate_min_hours_airport_change") * 60:
             f["remove"].append(f"self-transfer with airport change at {st['arrive_airport']} shorter than "
                                "separate_min_hours_airport_change")

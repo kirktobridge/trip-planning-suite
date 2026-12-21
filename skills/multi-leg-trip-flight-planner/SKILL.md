@@ -58,6 +58,7 @@ This file uses each term below with only this meaning.
 - `config.yaml`: all the numeric values for the rules. A value from the user replaces it for this trip.
 - `scripts/planner.py`: the commands for the deterministic steps. The rules are in `scripts/plib/`.
 - `references/state-schema.md`: the format of the trip input and the state file.
+- `references/wave-runner.md`: how to give a search wave to a subagent, and the brief for the subagent.
 - `references/heuristics.md`: routing and pricing patterns, with dated examples.
 - `references/tool-notes.md`: work methods and known problems for each search tool. It has a section for LetsFG only.
 
@@ -141,13 +142,14 @@ Do not do searches in this phase.
 
 ### Method for each wave
 
-1. Start all the calls in the wave in one turn. Use the `tool` and `args` of each call exactly.
-2. Get all the results. For LetsFG, refer to `references/tool-notes.md`.
-3. Save each result to a file, as `references/tool-notes.md` tells you.
-4. Run `P ingest SEARCH_ID --start FILE --results FILE` for each search, or `P ingest SEARCH_ID --probe FILE` for each probe.
-5. If `ingest` gives a retry (rule D13), do the retry call. `P calls --wave R` lists it.
+Give each wave to a subagent. Follow `references/wave-runner.md`. Do not call the search tool in the main conversation: its results are large and fill the context.
 
-`ingest` applies the hard limits, writes the service facts (C1, C2, R2), and labels estimates.
+The subagent starts all the calls in one turn, saves each result to a file, runs `P ingest` for each, and does the retries (rule D13). Then:
+
+1. Run `P summary --wave N`. Use this output as the result of the wave.
+2. If `summary` gives `still_planned` searches, follow step 4 of `references/wave-runner.md`.
+
+`ingest` applies the hard limits, writes the service facts (C1, C2, R2), and labels estimates. `config.search.response_mode` and `config.search.max_results` keep each result small.
 
 ### 2a. Wave 1: baselines and probes
 
@@ -161,8 +163,8 @@ If it reports an unknown airport, add it with `airport-add` and run `gateways` a
 
 ### 2c. Wave 2: gateways and heuristic tests
 
-1. Do the Wave 2 calls.
-2. Run `P gateways` again. Now it applies D14 (carrier hubs). If it gives more calls, do them in the same way.
+1. Give Wave 2 to a subagent.
+2. Run `P gateways` again. Now it applies D14 (carrier hubs). If it gives more calls, give them to a subagent in the same way.
 
 ## Phase 3: Build and rank the plans
 
@@ -173,7 +175,7 @@ If `build` reports that no route agrees with the hard limits, show the removed r
 ## Phase 4: Check and confirm the finalists
 
 1. Run `P confirm`. It makes sure that enough finalists stay (Phase 4a) and gives the Wave 3 calls for prices that are estimates.
-2. If there are Wave 3 calls, do them, ingest them, and run `P build` again.
+2. If there are Wave 3 calls, give them to a subagent, and run `P build` again.
 3. Do not show an estimate as a confirmed price.
 
 ## Phase 5: Deliverable

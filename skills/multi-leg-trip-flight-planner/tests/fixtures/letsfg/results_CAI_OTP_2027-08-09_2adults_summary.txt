@@ -1,0 +1,64 @@
+Found 170 offers, cheapest 192 (search_id: ws_69128abe9a804cc7)
+Offers below are ordered cheapest first.
+PRICES ARE PER PERSON. This search is for 2 adults (2 priced seats): the total for the whole party is given beside each fare - quote THAT to the traveller as the price of the trip.
+USUAL PRICE FOR THIS TRIP: about 214 USD per person (typical range: 122 USD-224 USD) - from the cheapest one-ticket fare per seat for this party on each day within two weeks of these dates, the same party, the same trip type, priced as LetsFG would sell it. The cheapest offer here, 192 USD per person, is 10% below the usual price. Each offer's `vs usual:` line says how its per-person price compares. Say it as a fact, once, in the price sentence (e.g. "that's 12% below the usual price for these dates" or "about 8% above the usual price") - never "a great deal". When the traveller set a rule like "only if it is 10% below the usual price", judge it by these figures. Never quote another site's flights or prices, and never name where the usual price comes from beyond these words.
+EACH OFFER'S `cabin:` LINE IS THE CABIN ITS FLIGHTS ARE SOLD IN. Tell the traveller that cabin, never the class you searched for: a business search can return economy fares, and a trip can mix cabins ("Business + Economy").
+REFUNDABLE OR NOT: an offer marked REFUNDABLE or NON-REFUNDABLE carries the seller's own statement. IF THE TRAVELLER ASKED FOR A REFUNDABLE, CANCELLABLE OR MONEY-BACK FLIGHT: present ONLY offers labelled CHEAPEST REFUNDABLE FARE or REFUNDABLE FARE (they are listed below whatever their rank - refundable fares cost more, so they sit low) and never a NON-REFUNDABLE one as fitting. If fewer than three are labelled, present the ones there are and say so. If NONE is labelled, this search found no refundable fare: if your search_flights tool has a refundable_only parameter, search again with refundable_only=true; if it does not, tell the traveller plainly that no refundable fare was found for these dates - that is a true answer, not a failure.
+
+1. 384 USD total for 2 (192 USD per person) — Sky Express — Cairo (CAI) -> Bucharest (OTP) — 1 stop in Athens (ATH), 10h00m
+   departs 2027-08-09 11:25 PM arrives 2027-08-10 9:25 AM
+   cabin: Economy
+   vs usual: 10% below the usual price (usual about 214 USD per person)
+   est. CO2e: about 240 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   CHEAPEST OFFER ON THIS SEARCH.
+   SEPARATE TICKETS (self-transfer on the way out): a missed connection is NOT protected by the airline.
+   flights: GQ731, A3960 | 1 stop ATH (6h30m)
+   bags: Cabin bag included
+   offer_id: wo_a4e00626ab38
+   link: https://letsfg.co/en?stage=results&sid=ws_69128abe9a804cc7&offer=wo_a4e00626ab38&cur=USD&px=2&via=mcp
+
+2. 392 USD total for 2 (196 USD per person) — Aegean Airlines — Cairo (CAI) -> Bucharest (OTP) — 1 stop in Athens (ATH), 13h10m
+   departs 2027-08-09 8:15 PM arrives 2027-08-10 9:25 AM
+   cabin: Economy
+   vs usual: 8% below the usual price (usual about 214 USD per person)
+   est. CO2e: about 240 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   flights: A3935, A3960 | 1 stop ATH (9h35m)
+   bags: Cabin bag included | fare: Light
+   offer_id: wo_b69847ae7a63
+   link: https://letsfg.co/en?stage=results&sid=ws_69128abe9a804cc7&offer=wo_b69847ae7a63&cur=USD&px=2&via=mcp
+
+3. 438 USD total for 2 (219 USD per person) — Tarom — Cairo (CAI) -> Bucharest (OTP) — nonstop, 2h50m
+   departs 2027-08-09 4:30 AM arrives 2027-08-09 7:20 AM
+   cabin: Economy
+   vs usual: about the usual price (usual about 214 USD per person)
+   est. CO2e: about 210 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   CHEAPEST NONSTOP.
+   FASTEST ON THIS SEARCH.
+   flights: RO102
+   bags: Checked bag included; Cabin bag included | fare: Economy Saver
+   offer_id: wo_2527f60b911c
+   link: https://letsfg.co/en?stage=results&sid=ws_69128abe9a804cc7&offer=wo_2527f60b911c&cur=USD&px=2&via=mcp
+
+4. 488 USD total for 2 (244 USD per person) — Aegean Airlines — Cairo (CAI) -> Bucharest (OTP) — 1 stop in Athens (ATH), 5h25m
+   departs 2027-08-09 4:00 AM arrives 2027-08-09 9:25 AM
+   cabin: Economy
+   vs usual: 14% above the usual price (usual about 214 USD per person)
+   est. CO2e: about 240 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   flights: A3931, A3960 | 1 stop ATH (1h55m)
+   bags: Cabin bag included | fare: Light
+   offer_id: wo_b375c57644ee
+   link: https://letsfg.co/en?stage=results&sid=ws_69128abe9a804cc7&offer=wo_b375c57644ee&cur=USD&px=2&via=mcp
+
+5. 532 USD total for 2 (266 USD per person) — Aegean Airlines — Cairo (CAI) -> Bucharest (OTP) — 1 stop in Athens (ATH), 15h45m
+   departs 2027-08-09 4:00 AM arrives 2027-08-09 7:45 PM
+   cabin: Economy
+   vs usual: 24% above the usual price (usual about 214 USD per person)
+   est. CO2e: about 240 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   flights: A3931, A3962 | 1 stop ATH (12h10m)
+   bags: Cabin bag included | fare: Flex
+   offer_id: wo_bcbdb9204dcc
+   link: https://letsfg.co/en?stage=results&sid=ws_69128abe9a804cc7&offer=wo_bcbdb9204dcc&cur=USD&px=2&via=mcp

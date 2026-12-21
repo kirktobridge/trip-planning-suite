@@ -16,8 +16,10 @@ import json
 import re
 from datetime import date, datetime
 
+# A party of 2 or more gets "384 USD total for 2 (192 USD per person)". Keep the per-person price.
 OFFER_HEAD = re.compile(
-    r"^(?P<rank>\d+)\. (?P<price>[\d.,]+) (?P<cur>[A-Z]{3}) — (?P<airline>.+?) — "
+    r"^(?P<rank>\d+)\. (?:(?P<total>[\d.,]+) (?P<tcur>[A-Z]{3}) total for (?P<seats>\d+) \()?"
+    r"(?P<price>[\d.,]+) (?P<cur>[A-Z]{3})(?: per person\))? — (?P<airline>.+?) — "
     r".*?\((?P<orig>[A-Z]{3})\) -> .*?\((?P<dest>[A-Z]{3})\) — (?P<stops>.+?), "
     r"(?P<h>\d+)h(?P<m>\d+)m\s*$"
 )
@@ -92,7 +94,8 @@ def _parse_block(lines: list[str]) -> dict | None:
         return None
     offer = {
         "rank": int(head.group("rank")),
-        "price": _num(head.group("price")),
+        "price": _num(head.group("price")),  # Per person.
+        "party_total": _num(head.group("total")) if head.group("total") else None,
         "currency": head.group("cur"),
         "airline": head.group("airline"),
         "origin": head.group("orig"),
@@ -151,7 +154,21 @@ def _parse_block(lines: list[str]) -> dict | None:
     offer["self_transfers"] = _self_transfers(offer["legs"])
     if offer["self_transfers"]:
         offer["separate_tickets"] = True
+    elif offer["separate_tickets"] and offer["stops"]:
+        offer["self_transfers"] = _inferred_self_transfer(offer)
     return offer
+
+
+def _inferred_self_transfer(offer: dict) -> list[dict]:
+    """Summary mode has no `leg:` lines. Take the longest layover as the change of ticket.
+
+    LetsFG builds a self-transfer with a buffer, so the change of ticket is usually the
+    longest layover. The record is marked "inferred"; its times are not known.
+    """
+    i = max(range(len(offer["layovers_min"])), key=lambda k: offer["layovers_min"][k])
+    code = offer["stops"][i]
+    return [{"arrive_airport": code, "depart_airport": code, "arrive": None, "depart": None,
+             "gap_min": offer["layovers_min"][i], "inferred": True}]
 
 
 def _self_transfers(legs: list[dict]) -> list[dict]:

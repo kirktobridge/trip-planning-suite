@@ -189,7 +189,7 @@ def search_record(state: dict, cfg: Config, *, wave: str, purpose: str, segment:
             "infants": trip.get("party", {}).get("infants", 0),
             "currency": trip.get("currency", cfg("currency")),
             "checked_bags": state["limits"]["checked_bags_per_traveler"],
-            "response_mode": "full",
+            "response_mode": cfg("search.response_mode"),
             **args,
         }
         cost = cfg("search.cost_per_search")

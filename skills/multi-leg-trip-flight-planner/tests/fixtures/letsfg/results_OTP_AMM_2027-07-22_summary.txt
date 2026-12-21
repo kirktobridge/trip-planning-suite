@@ -1,0 +1,64 @@
+say_now:
+✓ Checking the airlines' own fares · 557m 40s
+  Turkish Airlines 174 USD · Nevis Express 209 USD · Lufthansa 388 USD · Tarom 404 USD · Air Serbia 521 USD · Air Baltic 527 USD · British Airways 590 USD · Austrian 623 USD
+
+PRINT `say_now` ABOVE TO THE TRAVELLER NOW, exactly as written (what LetsFG has checked so far), before you do anything else.
+
+NEXT STEP, BEFORE YOU WRITE ANYTHING: call the tool present_flight_options with three offer_ids from the list below. (Rest of the instructions trimmed from this fixture.)
+
+Found 125 offers, cheapest 174 (search_id: ws_92417cb554e14697)
+Offers below are ordered cheapest first.
+Prices are per person; this search is for 1 traveller.
+USUAL PRICE FOR THIS TRIP: about 100 USD per person (typical range: 100 USD-243 USD) - from the cheapest one-ticket fare on each day within two weeks of these dates, one traveller, the same trip type, priced as LetsFG would sell it. The cheapest offer here, 174 USD per person, is 74% above the usual price.
+EACH OFFER'S `cabin:` LINE IS THE CABIN ITS FLIGHTS ARE SOLD IN. (Trimmed.)
+
+1. 174 USD — Turkish Airlines — Bucharest (OTP) -> Amman (AMM) — 2 stops in Istanbul (IST), Bucharest (OTP), 14h35m
+   departs 2027-07-22 12:50 PM arrives 2027-07-23 3:25 AM
+   cabin: Economy
+   vs usual: 74% above the usual price (usual about 100 USD per person)
+   est. CO2e: about 320 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   CHEAPEST OFFER ON THIS SEARCH.
+   SEPARATE TICKETS (self-transfer on the way out): a missed connection is NOT protected by the airline.
+   flights: TK1042, RO264, RO187 | 2 stops IST (4h15m), OTP (4h55m)
+   bags: Cabin bag included
+   offer_id: wo_2aef6172596c
+   link: https://letsfg.co/en?stage=results&sid=ws_92417cb554e14697&offer=wo_2aef6172596c&cur=USD&via=mcp
+
+2. 209 USD — Nevis Express — Bucharest (OTP) -> Amman (AMM) — 1 stop in Ankara (ESB), 7h00m
+   departs 2027-07-22 7:55 PM arrives 2027-07-23 2:55 AM
+   cabin: Economy
+   vs usual: 109% above the usual price (usual about 100 USD per person)
+   est. CO2e: about 220 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   flights: VF596, VF539 | 1 stop ESB (2h40m)
+   fare: BASIC
+   offer_id: wo_7a4cfdc50f7e
+   link: https://letsfg.co/en?stage=results&sid=ws_92417cb554e14697&offer=wo_7a4cfdc50f7e&cur=USD&via=mcp
+
+3. 211 USD — Turkish Airlines — Bucharest (OTP) -> Amman (AMM) — 1 stop in Ankara (ESB), 7h00m
+   departs 2027-07-22 7:55 PM arrives 2027-07-23 2:55 AM
+   cabin: Economy
+   vs usual: 111% above the usual price (usual about 100 USD per person)
+   est. CO2e: about 220 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   flights: TK596, TK539 | 1 stop ESB (2h40m)
+   fare: BASIC
+   offer_id: wo_b8efeb1376d6
+   link: https://letsfg.co/en?stage=results&sid=ws_92417cb554e14697&offer=wo_b8efeb1376d6&cur=USD&via=mcp
+
+ALSO ON THIS SEARCH, ranked below the top 3 but never left out (the cheapest fares, the fastest and the refundable ones, whatever their rank):
+
+4. 248 USD — Turkish Airlines — Bucharest (OTP) -> Amman (AMM) — 1 stop in Istanbul (IST), 5h30m
+   departs 2027-07-22 10:05 AM arrives 2027-07-22 3:35 PM
+   cabin: Economy
+   vs usual: 148% above the usual price (usual about 100 USD per person)
+   est. CO2e: about 210 kg per passenger (LetsFG's estimate from distance and cabin, not airline data)
+   NON-REFUNDABLE (the seller says so).
+   FASTEST ON THIS SEARCH.
+   flights: TK1044, TK820 | 1 stop IST (1h40m)
+   bags: Checked bag included; Cabin bag included | fare: Eco Fly
+   offer_id: wo_0f23e9a59b75
+   link: https://letsfg.co/en?stage=results&sid=ws_92417cb554e14697&offer=wo_0f23e9a59b75&cur=USD&via=mcp
+
+WHEN THE TRAVELLER CHOOSES: book only after a clear yes for ONE offer. (Trimmed.)

@@ -56,6 +56,13 @@ def test_full_flow(tmp_path, capsys, fix, trip_input):
     gw_plan = next(p for p in state["plans"] if "via OTP" in p["name"])
     assert gw_plan["stopover_hours"] > 0 and gw_plan["separate_tickets"] >= 1
 
+    summary = json.loads(run(capsys, st, "summary", "--wave", "2"))
+    rows = {r["search"]: r for r in summary["searches"]}
+    assert rows["S7"]["options"] == 5 and rows["S7"]["cheapest"] == 174
+    retry_id = empty["retry"].split(":")[0]
+    assert rows["S8"]["status"] == "empty" and rows[retry_id]["status"] == "planned"
+    assert retry_id in summary["still_planned"]
+
     conf = json.loads(run(capsys, st, "confirm"))
     assert conf["wave3_calls"] == []
     assert "more dates" in run(capsys, st, "next", "--today", "2026-12-21")

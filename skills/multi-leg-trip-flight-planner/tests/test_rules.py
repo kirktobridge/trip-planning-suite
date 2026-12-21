@@ -228,3 +228,26 @@ def test_d15_rows(cfg):
     assert "more dates" in B.d15_next_step(cfg, st, date(2027, 7, 1))
     st["options"][0]["estimate"] = True
     assert "Confirm the price" in B.d15_next_step(cfg, st, date(2027, 7, 1))
+
+
+def test_d8_inferred_self_transfer_has_no_times(cfg):
+    st = opt(self_transfers=[{"arrive_airport": "IST", "depart_airport": "IST", "arrive": None, "depart": None,
+                              "gap_min": 255, "inferred": True}])
+    f = B.option_flags(cfg, st)
+    assert f["short_buffers"] == 1 and not f["remove"]
+
+
+def test_calls_use_config_result_settings(cfg, trip_input, tmp_path, capsys):
+    import json
+    import planner
+    p = tmp_path / "in.json"
+    p.write_text(json.dumps(trip_input))
+    s = tmp_path / "t.json"
+    planner.main(["--state", str(s), "init", "--trip", str(p), "--credits", "60"])
+    planner.main(["--state", str(s), "plan"])
+    capsys.readouterr()
+    planner.main(["--state", str(s), "calls", "--wave", "1"])
+    first = json.loads(capsys.readouterr().out)[0]
+    assert first["args"]["response_mode"] == cfg("search.response_mode")
+    assert first["results_args"] == {"wait_for_all": True, "response_mode": cfg("search.response_mode"),
+                                     "max_results": cfg("search.max_results")}

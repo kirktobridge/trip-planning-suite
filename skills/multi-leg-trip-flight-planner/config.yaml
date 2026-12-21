@@ -52,7 +52,8 @@ dates:
 
 # Search calls that the scripts write.
 search:
-  max_results: 10                      # max_results for each get_flight_results call
+  response_mode: summary               # summary leaves out the card and leg lines; the parser works with both modes
+  max_results: 5                       # max_results for each get_flight_results call (LetsFG also adds the cheapest and fastest)
   cost_per_search: 1                   # Budget units for one flight search
   cost_per_probe: 1                    # Budget units for one probe (true cost not known; refer to tool-notes.md)
 
@@ -126,3 +127,4 @@ next_step:
 # Change log. Add one line for each change: date, key, old value → new value, reason.
 # 2026-12-21  all  first defaults
 # 2026-12-21  dates.max_journey_days, search.*, build.top_per_slot  added for the planner scripts
+# 2026-12-21  search.response_mode added (summary); search.max_results 10 → 5  to keep wave results small

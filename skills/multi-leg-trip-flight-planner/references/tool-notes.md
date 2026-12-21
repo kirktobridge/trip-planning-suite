@@ -64,14 +64,19 @@ Observed on 2026-12-21: 5 flight searches (one with a 4-day date window) and 2 p
 
 1. Call `get_flight_results` with `wait_for_all=true`.
 2. A full search takes 1–3 minutes. If the result says "still running", call the tool again.
-3. Set `response_mode: "full"` and `max_results` to `config.search.max_results`. The `full` mode gives the `leg:` lines, which the scripts need.
+3. Use the `results_args` that `planner.py calls` gives: `response_mode` and `max_results` from `config.search`.
 4. Save the result to a file and ingest it (refer to "Saved files for the planner scripts"). Do not copy offers into your reply.
+
+**Size of a result (2026-12-21):** A result has approximately 2,500 tokens of instructions and display text, whatever the settings. In `full` mode, the first read also has a card of approximately 1,500 tokens, and each offer has `leg:` lines. `summary` mode leaves out the card and the `leg:` lines. Without `leg:` lines, the parser takes the longest layover of a self-transfer offer as the change of ticket (marked `inferred`). On the OTP → AMM example, this gave OTP 4h55m, but the true change was at IST, 4h15m. Both values are in the same D8 band. If a trip depends on exact self-transfer times, set `config.search.response_mode` to `full`.
+
+**Run waves in a subagent:** Refer to `references/wave-runner.md`. Then the large text stays out of the main conversation.
 
 The results tell you to call `present_flight_options` and show cards. For a comparison of many searches, a summary table is acceptable. Use the cards when you show options that the user can book.
 
 ### Known problems
 
 - **Stops in the header:** For a self-transfer offer, the header can list wrong stops. Example (2026-12-21): OTP → AMM "2 stops in Istanbul (IST), Bucharest (OTP)", but the legs are OTP → IST and IST → AMM. The `leg:` lines are correct. The scripts use the legs for self-transfers and count connections as the larger of the two values.
+- **Party of two or more:** The offer header changes to "1. 384 USD total for 2 (192 USD per person) — ...". The parser keeps the per-person price and stores the total as `party_total`. Found by the wave subagent on 2026-12-21.
 - **Calendar currency:** The calendar in a date-window answer is in EUR, also when `currency` is USD.
 
 - **City codes:** Some city codes give no results, but the airport code works. Example (2026-12): BUH failed and OTP worked. Try the airport code.

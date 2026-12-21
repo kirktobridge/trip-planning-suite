@@ -6,6 +6,7 @@ Usage (all commands take --state PATH, the trip state file):
   planner.py init      --trip trip_input.json --allowance allowance.json
   planner.py plan                      # D2, D3, D4: dated segments and the Wave 1 calls
   planner.py calls     [--wave 1]      # The tool calls that are still planned
+  planner.py summary   --wave 1        # One short line for each search of a wave
   planner.py ingest    SEARCH_ID [--start FILE] [--results FILE] [--probe FILE]
   planner.py gateways                  # D6, D5, D7: Wave 2 calls (run again after Wave 2 for D14)
   planner.py build                     # Phase 3: plans, D11, D12; prints the table
@@ -44,13 +45,38 @@ def out(obj) -> None:
 
 
 def calls(state: dict, wave: str | None = None) -> list[dict]:
+    cfg = D.config_for(state)
     res = []
     for s in state["searches"]:
         if s["status"] != "planned" or (wave and s["wave"] != wave):
             continue
-        res.append({"search": s["id"], "wave": s["wave"], "purpose": s["purpose"], "rule": s["rule"],
-                    "tool": s["tool"], "args": s["args"]})
+        call = {"search": s["id"], "wave": s["wave"], "purpose": s["purpose"], "rule": s["rule"],
+                "tool": s["tool"], "args": s["args"]}
+        if s["tool"] == "search_flights":
+            call["results_tool"] = "get_flight_results"
+            call["results_args"] = {"wait_for_all": True, "response_mode": cfg("search.response_mode"),
+                                    "max_results": cfg("search.max_results")}
+        res.append(call)
     return res
+
+
+def wave_summary(state: dict, wave: str) -> list[dict]:
+    """One short line of data for each search in a wave (and its retries)."""
+    ids = {s["id"] for s in state["searches"] if s["wave"] == wave}
+    rows = []
+    for s in state["searches"]:
+        if s["id"] not in ids and s.get("retry_of") not in ids:
+            continue
+        opts = [o for o in state["options"] if o["search"] == s["id"]]
+        good = [o for o in opts if not o["removed"]]
+        rows.append({
+            "search": s["id"], "purpose": s["purpose"], "status": s["status"],
+            "route": f"{s['args'].get('origin')}→{s['args'].get('destination') or s['args'].get('place')}",
+            "options": len(good), "removed": len(opts) - len(good),
+            "cheapest": min((o["price"] for o in good), default=None),
+            "places": sum(1 for p in state["probes"] if p["search"] == s["id"]) if s["tool"] != "search_flights" else None,
+        })
+    return rows
 
 
 def cmd_init(a, st_path: Path) -> None:
@@ -93,6 +119,13 @@ def cmd_plan(a, st_path: Path) -> None:
 
 def cmd_calls(a, st_path: Path) -> None:
     out(calls(S.load(st_path), a.wave))
+
+
+def cmd_summary(a, st_path: Path) -> None:
+    state = S.load(st_path)
+    rows = wave_summary(state, a.wave)
+    pending = [c["search"] for c in calls(state) if c["wave"] in (a.wave, "R")]
+    out({"wave": a.wave, "searches": rows, "still_planned": pending, "gaps": state["gaps"]})
 
 
 def cmd_ingest(a, st_path: Path) -> None:
@@ -216,6 +249,8 @@ def main(argv=None) -> None:
     sub.add_parser("plan")
     p = sub.add_parser("calls")
     p.add_argument("--wave")
+    p = sub.add_parser("summary")
+    p.add_argument("--wave", required=True)
     p = sub.add_parser("ingest")
     p.add_argument("search")
     p.add_argument("--start")
