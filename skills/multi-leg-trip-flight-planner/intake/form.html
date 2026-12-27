@@ -1,14 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trip intake form</title>
-<meta name="claude:search" content="A form for the details of a multi-leg trip: regions, fixed dates, stopovers, comfort limits, party and leave days. The person fills it in, copies the text it builds, and pastes that into a Claude chat to start flight planning. Blue and red airmail styling. Also called a trip questionnaire or travel brief.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<!-- The items here match "0b. Intake" in SKILL.md. Change both together, then republish to the URL given there.
-     Do not put default values here: config.yaml holds them. -->
+<!-- The only list of the intake items. SKILL.md refers to this file.
+     data-key is the name that the copied text uses:
+       defaults.*  a key in config.yaml     note.*  for the model only     other  a key of the trip input
+     Do not put default values here: config.yaml holds them. tests/test_intake_form.py checks the keys. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10182a);--ink:light-dark(#14213d,#eaf0ff);--soft:light-dark(#51607f,#a9b7d6);--line:light-dark(#8593b0,#5d6d92);--field:light-dark(#fff,#19233a);--blue:#1b4b9b;--link:light-dark(#1b4b9b,#a3c3ff);--red:light-dark(#c62d22,#ff8d80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .band>*{max-width:1160px;margin-inline:auto}
 header{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-block:calc(env(safe-area-inset-top,0px) + 28px) 24px}
@@ -36,54 +41,56 @@ button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;color:var(-
 .note{font-size:15px;color:var(--soft);margin:0 0 12px}
 #status{min-height:1.5em;margin-block:10px;font-size:15px}
 </style>
+</head>
+<body>
 <header class="band"><h1>Trip intake</h1><p>Fill in what you know. Leave a field blank to use what Claude remembers, or the planner's default.</p></header>
 <div class="stripe"></div>
 <main class="band"><div class="cols">
 <form id="form" autocomplete="off">
 <fieldset><legend>Home and party</legend><div class="grid">
-<label>Home airport<input id="home" placeholder="City or code"></label>
-<label>Start from a nearby hub?<select id="hub"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
-<label>Adults<input id="adults" type="number" min="1" inputmode="numeric"></label>
-<label>Children (2–11)<input id="children" type="number" min="0" inputmode="numeric"></label>
-<label>Infants<input id="infants" type="number" min="0" inputmode="numeric"></label>
-<label>Checked bags per traveler<input id="bags" type="number" min="0" inputmode="numeric"></label>
-<label>Currency<input id="currency" maxlength="3" placeholder="3-letter code"></label>
+<label>Home airport<input id="home" data-key="home" placeholder="City or code"></label>
+<label>Start from a nearby hub?<select id="hub" data-key="defaults.nearby_hub_acceptable"><option value="">Use default</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Adults<input id="adults" data-key="party.adults" type="number" min="1" inputmode="numeric"></label>
+<label>Children (2–11)<input id="children" data-key="party.children" type="number" min="0" inputmode="numeric"></label>
+<label>Infants<input id="infants" data-key="party.infants" type="number" min="0" inputmode="numeric"></label>
+<label>Checked bags per traveler<input id="bags" data-key="defaults.checked_bags_per_traveler" type="number" min="0" inputmode="numeric"></label>
+<label>Currency<input id="currency" data-key="currency" maxlength="3" placeholder="3-letter code"></label>
 </div></fieldset>
-<fieldset><legend>Regions, in order</legend><div id="regions"></div><button type="button" id="add-regions">Add a region</button></fieldset>
+<fieldset><legend>Regions, in order</legend><div id="regions" data-key="regions"></div><button type="button" id="add-regions">Add a region</button></fieldset>
 <fieldset><legend>Dates</legend><div class="grid">
-<label>Arrive in first region<input id="arrive" type="date"></label>
-<label>Earliest departure<input id="earliest" type="date"></label>
-<label>Latest return<input id="latest" type="date"></label>
-<label>Buffer days before each event<input id="buffer-before" type="number" min="0" inputmode="numeric"></label>
-<label>Buffer days after each event<input id="buffer-after" type="number" min="0" inputmode="numeric"></label>
+<label>Arrive in first region<input id="arrive" data-key="start_date" type="date"></label>
+<label>Earliest departure<input id="earliest" data-key="travel_window.earliest" type="date"></label>
+<label>Latest return<input id="latest" data-key="travel_window.latest" type="date"></label>
+<label>Buffer days before each event<input id="buffer-before" data-key="defaults.buffer_before_event_days" type="number" min="0" inputmode="numeric"></label>
+<label>Buffer days after each event<input id="buffer-after" data-key="defaults.buffer_after_event_days" type="number" min="0" inputmode="numeric"></label>
 </div></fieldset>
-<fieldset><legend>Fixed events</legend><p class="note">Tours, weddings, conferences: anything the flights must fit around.</p><div id="events"></div><button type="button" id="add-events">Add an event</button></fieldset>
+<fieldset><legend>Fixed events</legend><p class="note">Tours, weddings, conferences: anything the flights must fit around.</p><div id="events" data-key="fixed_events"></div><button type="button" id="add-events">Add an event</button></fieldset>
 <fieldset><legend>Stopovers</legend><div class="grid">
-<label>Fewest nights<input id="so-min" type="number" min="0" inputmode="numeric"></label>
-<label>Most nights<input id="so-max" type="number" min="0" inputmode="numeric"></label>
-<label>Hotel budget per traveler, per night<input id="hotel" type="number" min="0" inputmode="decimal"></label>
-<label>Why stop over?<select id="so-value"><option value="">Use default</option><option>Only if it lowers the price</option><option>I want one for its own sake</option></select></label>
-<label class="wide">Preferred stopover cities<input id="gateways"></label>
+<label>Fewest nights<input id="so-min" data-key="defaults.stopover_nights_min" type="number" min="0" inputmode="numeric"></label>
+<label>Most nights<input id="so-max" data-key="defaults.stopover_nights_max" type="number" min="0" inputmode="numeric"></label>
+<label>Hotel budget per traveler, per night<input id="hotel" data-key="defaults.hotel_per_traveler_per_night" type="number" min="0" inputmode="decimal"></label>
+<label>Why stop over?<select id="so-value" data-key="defaults.stopover_has_own_value"><option value="">Use default</option><option value="false">Only if it lowers the price</option><option value="true">I want one for its own sake</option></select></label>
+<label class="wide">Preferred stopover cities<input id="gateways" data-key="preferred_gateways"></label>
 </div></fieldset>
 <fieldset><legend>Comfort and time</legend><div class="grid">
-<label>Most travel hours, each direction<input id="hours" type="number" min="1" inputmode="decimal"></label>
-<label>Most connections per flight segment<input id="connections" type="number" min="0" inputmode="numeric"></label>
-<label>Separate tickets OK?<select id="separate"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
-<label>Night arrivals OK?<select id="night"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
-<label>Worth of one hour less travel, per traveler<input id="time-value" type="number" min="0" inputmode="decimal"></label>
+<label>Most travel hours, each direction<input id="hours" data-key="defaults.max_travel_hours_per_direction" type="number" min="1" inputmode="decimal"></label>
+<label>Most connections per flight segment<input id="connections" data-key="defaults.max_connections_per_segment" type="number" min="0" inputmode="numeric"></label>
+<label>Separate tickets OK?<select id="separate" data-key="defaults.separate_tickets_acceptable"><option value="">Use default</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Night arrivals OK?<select id="night" data-key="defaults.night_arrivals_acceptable"><option value="">Use default</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Worth of one hour less travel, per traveler<input id="time-value" data-key="defaults.time_value_per_traveler_per_hour" type="number" min="0" inputmode="decimal"></label>
 </div></fieldset>
 <fieldset><legend>Leave and sharing</legend><div class="grid">
-<label>Leave days available<input id="leave" type="number" min="0" inputmode="decimal"></label>
-<label>Will other travelers see the plan?<select id="audience"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
-<label class="wide">Which days use leave?<input id="leave-days" placeholder="Such as weekdays except public holidays"></label>
-<label class="wide">Anything else<textarea id="notes" rows="3"></textarea></label>
+<label>Leave days available<input id="leave" data-key="defaults.leave_days_available" type="number" min="0" inputmode="decimal"></label>
+<label>Will other travelers see the plan?<select id="audience" data-key="defaults.audience"><option value="">Use default</option><option value="other_travelers">Yes</option><option value="user_only">No</option></select></label>
+<label class="wide">Which days use leave?<input id="leave-days" data-key="note.days_that_use_leave" placeholder="Such as weekdays except public holidays"></label>
+<label class="wide">Anything else<textarea id="notes" data-key="note.other" rows="3"></textarea></label>
 </div></fieldset>
 </form>
 <aside><h2>Your answers</h2>
 <textarea id="out" readonly rows="14" aria-label="Text to paste into Claude"></textarea>
 <button type="button" id="copy">Copy for Claude</button>
 <p id="status" role="status"></p>
-<p class="note">Paste the text into a Claude chat that has the flight planner skill. This browser keeps a draft.</p>
+<p class="note">Paste the text into your chat with Claude. The names in it are the planner’s own settings.</p>
 <button type="button" id="clear">Clear form</button>
 </aside>
 </div></main>
@@ -93,11 +100,10 @@ const $=id=>document.getElementById(id), KEY='trip-intake';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const lists={
- regions:{one:'Region',fields:[['name','Region or country'],['days','Days there','number'],['must','Must do there','wide']]},
+ regions:{one:'Region',fields:[['name','Region or country'],['days','Days there','number'],['must_do','Must do there','wide']]},
  events:{one:'Event',fields:[['name','Event'],['date','Date','date'],['region','In which region?']]}
 };
 const single=[...document.querySelectorAll('#form [id]')].filter(e=>e.matches('input,select,textarea'));
-const label=e=>clean(e.closest('label').firstChild.textContent);
 const blank=()=>({v:{},regions:[{}],events:[]});
 let state=blank();
 
@@ -107,10 +113,10 @@ function drawList(name){
 }
 function text(){
  const lines=['Plan this trip with multi-leg-trip-flight-planner.','','TRIP INTAKE'];
- for(const e of single){ const x=clean(state.v[e.id]); if(x) lines.push(`${label(e).replace(/\?$/,"")}: ${x}`); }
+ for(const e of single){ const x=clean(state.v[e.id]); if(x) lines.push(`${e.dataset.key}: ${x}`); }
  for(const name in lists){
   const rows=state[name].filter(r=>Object.values(r).some(clean));
-  rows.forEach((r,i)=>lines.push(`${lists[name].one} ${i+1}: `+lists[name].fields.filter(([k])=>clean(r[k])).map(([k,l])=>k==='name'?clean(r[k]):`${l}: ${clean(r[k])}`).join('; ')));
+  rows.forEach((r,i)=>lines.push(`${$(name).dataset.key}[${i}]: `+lists[name].fields.filter(([k])=>clean(r[k])).map(([k])=>`${k}=${clean(r[k])}`).join('; ')));
  }
  lines.push('END OF INTAKE');
  return lines.join('\n');
@@ -155,3 +161,5 @@ hot?.snapshot?.(()=>state);
 if(hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>
+</body>
+</html>

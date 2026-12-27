@@ -6,6 +6,7 @@ Each fact has one home. Change it there and link to it; do not copy it.
 |---|---|
 | What the repo is, installing a skill | `README.md` |
 | The procedure the model follows | `skills/<skill>/SKILL.md` |
+| The intake items | `skills/<skill>/intake/form.html` |
 | Every numeric value, and how to change one | `skills/<skill>/config.yaml` |
 | Code layout, tests, fixtures | `skills/<skill>/scripts/README.md` |
 | Facts about a search tool | `skills/<skill>/references/tools/<tool>/behavior.md` |
