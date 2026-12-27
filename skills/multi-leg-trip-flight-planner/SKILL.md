@@ -57,6 +57,7 @@ This file uses each term below with only this meaning.
 
 - `config.yaml`: all the numeric values for the rules.
 - `scripts/planner.py`: the commands for the deterministic steps. The rules are in `scripts/plib/`.
+- `intake/form.html`: the source of the intake form (Phase 0b).
 - `references/state-schema.md`: the format of the trip input and the state file.
 - `references/wave-runner.md`: how to give a search wave to a subagent, and the brief for the subagent.
 - `references/heuristics.md`: routing and pricing patterns, with dated examples.
@@ -96,6 +97,16 @@ Do these steps in one turn, all at the same time:
 
 ### 0b. Intake
 
+The user can answer in an intake form: https://claude.ai/artifact/6C8U9x6JdAiVEov6uA9jiA. The form makes a text block that starts with `TRIP INTAKE`.
+
+If the user gave this block:
+
+1. Use its answers. If an answer is different from the memory, use the answer.
+2. For each item that is not in the block, use the memory. If the memory does not have it, use the default.
+3. If an item has no answer and no default, ask for it only if you cannot continue without it. If you have no questions, continue to Phase 0c.
+
+If the user did not give this block, give the link to the form. In the same message, ask the questions below, so that the user can answer in the chat.
+
 Ask all the questions in one message, before the first search. If a structured question tool is available, use it.
 
 Do not ask for information that the memory gives. Show that information in one line and ask the user to correct it if it is wrong.
@@ -104,13 +115,13 @@ For each item that has a default in `config.defaults`, show the default. Tell th
 
 Ask about these items:
 
-- **Fixed dates:** Ask for fixed events. Examples: a tour, a wedding, a conference, or an agreed travel window. Ask for the buffer days before and after each event.
+- **Fixed dates:** Ask for fixed events. Examples: a tour, a wedding, a conference, or an agreed travel window. Ask for the buffer days before and after each event. If there is no event in the first region, ask for the arrival date.
 - **Regions:** Ask for the number of days in each region. Ask for the items that the user must do in each region. These items control which airports are acceptable.
 - **Stopovers:** Ask for the acceptable length of a stopover. Ask for the preferred gateway cities. Ask if the user wants a stopover for its own value, or only if it decreases the price. Ask for the hotel budget for each traveler for each night.
-- **Home airports:** Ask if the party will start from a nearby hub, with a positioning flight (heuristic P3).
+- **Home airports:** Ask for the home airport. Ask if the party will start from a nearby hub, with a positioning flight (heuristic P3).
 - **Comfort:** Ask for the maximum travel hours and the maximum number of connections. Ask if separate tickets are acceptable. Ask if night arrivals are acceptable.
 - **Time value:** Ask how much money one hour less of travel is worth to each traveler.
-- **Party and bags:** Ask for the number of travelers. Ask if they need checked bags.
+- **Party and bags:** Ask for the number of adults, children, and infants. Ask for the currency. Ask if they need checked bags.
 - **Leave:** Ask which days use leave. Ask for the number of leave days available. If the memory has a method to use fewer leave days, use that method.
 - **Audience:** Ask if other travelers will see the plan. The answer controls the format of the route map.
 

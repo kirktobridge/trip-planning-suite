@@ -1,0 +1,157 @@
+<title>Trip intake form</title>
+<meta name="claude:search" content="A form for the details of a multi-leg trip: regions, fixed dates, stopovers, comfort limits, party and leave days. The person fills it in, copies the text it builds, and pastes that into a Claude chat to start flight planning. Blue and red airmail styling. Also called a trip questionnaire or travel brief.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- The items here match "0b. Intake" in SKILL.md. Change both together, then republish to the URL given there.
+     Do not put default values here: config.yaml holds them. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10182a);--ink:light-dark(#14213d,#eaf0ff);--soft:light-dark(#51607f,#a9b7d6);--line:light-dark(#8593b0,#5d6d92);--field:light-dark(#fff,#19233a);--blue:#1b4b9b;--link:light-dark(#1b4b9b,#a3c3ff);--red:light-dark(#c62d22,#ff8d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1160px;margin-inline:auto}
+header{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-block:calc(env(safe-area-inset-top,0px) + 28px) 24px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;font-weight:800;margin-block:0 10px}
+header p{margin-block:0}
+.stripe{height:12px;background:repeating-linear-gradient(115deg,#c62d22 0 28px,#fff 28px 44px,#1b4b9b 44px 72px,#fff 72px 88px)}
+main{padding-block:28px 56px}
+.cols{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.cols{grid-template-columns:minmax(0,1fr) 380px}aside{position:sticky;top:20px;align-self:start}}
+fieldset{border:0;padding:0;margin:0 0 34px}
+legend,h2{font-size:22px;font-weight:800;line-height:1.2;padding:0;margin:0 0 12px}
+.grid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));align-items:end}
+.wide{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px}
+input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 11px;font:inherit;font-weight:400;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px}
+textarea{resize:vertical}
+.row{border-top:2px solid var(--blue);padding-block:14px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;color:var(--link);background:none;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+.top button{border:0;padding-inline:8px;font-size:15px}
+#copy{width:100%;min-height:52px;background:var(--blue);border-color:var(--blue);color:#fff;font-weight:800}
+#copy:hover{background:#143a7a}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#out{font-size:14px;margin-block:0 12px}
+.note{font-size:15px;color:var(--soft);margin:0 0 12px}
+#status{min-height:1.5em;margin-block:10px;font-size:15px}
+</style>
+<header class="band"><h1>Trip intake</h1><p>Fill in what you know. Leave a field blank to use what Claude remembers, or the planner's default.</p></header>
+<div class="stripe"></div>
+<main class="band"><div class="cols">
+<form id="form" autocomplete="off">
+<fieldset><legend>Home and party</legend><div class="grid">
+<label>Home airport<input id="home" placeholder="City or code"></label>
+<label>Start from a nearby hub?<select id="hub"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
+<label>Adults<input id="adults" type="number" min="1" inputmode="numeric"></label>
+<label>Children (2–11)<input id="children" type="number" min="0" inputmode="numeric"></label>
+<label>Infants<input id="infants" type="number" min="0" inputmode="numeric"></label>
+<label>Checked bags per traveler<input id="bags" type="number" min="0" inputmode="numeric"></label>
+<label>Currency<input id="currency" maxlength="3" placeholder="3-letter code"></label>
+</div></fieldset>
+<fieldset><legend>Regions, in order</legend><div id="regions"></div><button type="button" id="add-regions">Add a region</button></fieldset>
+<fieldset><legend>Dates</legend><div class="grid">
+<label>Arrive in first region<input id="arrive" type="date"></label>
+<label>Earliest departure<input id="earliest" type="date"></label>
+<label>Latest return<input id="latest" type="date"></label>
+<label>Buffer days before each event<input id="buffer-before" type="number" min="0" inputmode="numeric"></label>
+<label>Buffer days after each event<input id="buffer-after" type="number" min="0" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>Fixed events</legend><p class="note">Tours, weddings, conferences: anything the flights must fit around.</p><div id="events"></div><button type="button" id="add-events">Add an event</button></fieldset>
+<fieldset><legend>Stopovers</legend><div class="grid">
+<label>Fewest nights<input id="so-min" type="number" min="0" inputmode="numeric"></label>
+<label>Most nights<input id="so-max" type="number" min="0" inputmode="numeric"></label>
+<label>Hotel budget per traveler, per night<input id="hotel" type="number" min="0" inputmode="decimal"></label>
+<label>Why stop over?<select id="so-value"><option value="">Use default</option><option>Only if it lowers the price</option><option>I want one for its own sake</option></select></label>
+<label class="wide">Preferred stopover cities<input id="gateways"></label>
+</div></fieldset>
+<fieldset><legend>Comfort and time</legend><div class="grid">
+<label>Most travel hours, each direction<input id="hours" type="number" min="1" inputmode="decimal"></label>
+<label>Most connections per flight segment<input id="connections" type="number" min="0" inputmode="numeric"></label>
+<label>Separate tickets OK?<select id="separate"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
+<label>Night arrivals OK?<select id="night"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
+<label>Worth of one hour less travel, per traveler<input id="time-value" type="number" min="0" inputmode="decimal"></label>
+</div></fieldset>
+<fieldset><legend>Leave and sharing</legend><div class="grid">
+<label>Leave days available<input id="leave" type="number" min="0" inputmode="decimal"></label>
+<label>Will other travelers see the plan?<select id="audience"><option value="">Use default</option><option>Yes</option><option>No</option></select></label>
+<label class="wide">Which days use leave?<input id="leave-days" placeholder="Such as weekdays except public holidays"></label>
+<label class="wide">Anything else<textarea id="notes" rows="3"></textarea></label>
+</div></fieldset>
+</form>
+<aside><h2>Your answers</h2>
+<textarea id="out" readonly rows="14" aria-label="Text to paste into Claude"></textarea>
+<button type="button" id="copy">Copy for Claude</button>
+<p id="status" role="status"></p>
+<p class="note">Paste the text into a Claude chat that has the flight planner skill. This browser keeps a draft.</p>
+<button type="button" id="clear">Clear form</button>
+</aside>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id), KEY='trip-intake';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+const lists={
+ regions:{one:'Region',fields:[['name','Region or country'],['days','Days there','number'],['must','Must do there','wide']]},
+ events:{one:'Event',fields:[['name','Event'],['date','Date','date'],['region','In which region?']]}
+};
+const single=[...document.querySelectorAll('#form [id]')].filter(e=>e.matches('input,select,textarea'));
+const label=e=>clean(e.closest('label').firstChild.textContent);
+const blank=()=>({v:{},regions:[{}],events:[]});
+let state=blank();
+
+function drawList(name){
+ const {one,fields}=lists[name];
+ $(name).innerHTML=state[name].map((r,i)=>`<div class="row"><div class="top"><strong>${one} ${i+1}</strong><button type="button" data-remove="${name}" data-i="${i}" aria-label="Remove ${one.toLowerCase()} ${i+1}">Remove</button></div><div class="grid">${fields.map(([k,l,t])=>`<label${t==='wide'?' class="wide"':''}>${l}<input id="${name}-${i}-${k}" data-list="${name}" data-i="${i}" data-k="${k}" value="${esc(r[k])}"${t==='number'?' type="number" min="0" inputmode="numeric"':t==='date'?' type="date"':''}></label>`).join('')}</div></div>`).join('');
+}
+function text(){
+ const lines=['Plan this trip with multi-leg-trip-flight-planner.','','TRIP INTAKE'];
+ for(const e of single){ const x=clean(state.v[e.id]); if(x) lines.push(`${label(e).replace(/\?$/,"")}: ${x}`); }
+ for(const name in lists){
+  const rows=state[name].filter(r=>Object.values(r).some(clean));
+  rows.forEach((r,i)=>lines.push(`${lists[name].one} ${i+1}: `+lists[name].fields.filter(([k])=>clean(r[k])).map(([k,l])=>k==='name'?clean(r[k]):`${l}: ${clean(r[k])}`).join('; ')));
+ }
+ lines.push('END OF INTAKE');
+ return lines.join('\n');
+}
+function update(){
+ $('out').value=text(); $('status').textContent='';
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+}
+function draw(){
+ for(const e of single) e.value=state.v[e.id]??'';
+ for(const n in lists) drawList(n);
+ update();
+}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',({target:t})=>{
+ if(t.dataset.list) state[t.dataset.list][t.dataset.i][t.dataset.k]=t.value; else state.v[t.id]=t.value;
+ update();
+});
+for(const n in lists) $('add-'+n).onclick=()=>{state[n].push({});drawList(n);update();$(`${n}-${state[n].length-1}-name`).focus()};
+$('form').addEventListener('click',({target:t})=>{
+ const n=t.dataset.remove; if(!n) return;
+ state[n].splice(t.dataset.i,1); drawList(n); update(); $('add-'+n).focus();
+});
+$('copy').onclick=async()=>{
+ let ok=false;
+ try{await navigator.clipboard.writeText($('out').value);ok=true}
+ catch{$('out').focus();$('out').select();try{ok=document.execCommand('copy')}catch{}}
+ $('status').textContent=ok?'Copied. Paste it into Claude.':'Copying is blocked here. The text is selected, so copy it by hand.';
+};
+let armed=0;
+$('clear').onclick=()=>{
+ if(!armed){$('clear').textContent='Clear everything?';armed=setTimeout(()=>{armed=0;$('clear').textContent='Clear form'},4000);return}
+ clearTimeout(armed);armed=0;$('clear').textContent='Clear form';state=blank();draw();
+};
+function start(saved){
+ if(!saved) try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(saved?.v&&Array.isArray(saved.regions)&&Array.isArray(saved.events)) state=saved;
+ draw();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>state);
+if(hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
