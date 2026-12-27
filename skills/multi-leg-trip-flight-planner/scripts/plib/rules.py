@@ -67,6 +67,15 @@ def d1_limits(cfg: Config, trip: dict) -> dict:
         limits["nearby_hub_acceptable"] = True
         if "nearby_hub_acceptable" in used:
             used.remove("nearby_hub_acceptable")
+    # A minimum above the maximum would remove every stopover. The value that the user gave wins.
+    lo, hi = limits["stopover_nights_min"], limits["stopover_nights_max"]
+    if lo > hi:
+        if "stopover_nights_max" in used:
+            limits["stopover_nights_max"] = lo
+        elif "stopover_nights_min" in used:
+            limits["stopover_nights_min"] = hi
+        else:
+            raise ValueError(f"stopover_nights_min {lo} is more than stopover_nights_max {hi}")
     limits["defaults_used"] = used
     return limits
 
@@ -98,6 +107,8 @@ def d2_segments(cfg: Config, trip: dict, airports: Airports) -> tuple[list[dict]
     regions = trip["regions"]
     buffer_before = trip.get("user_values", {}).get(
         "defaults.buffer_before_event_days", cfg("defaults.buffer_before_event_days"))
+    buffer_after = trip.get("user_values", {}).get(
+        "defaults.buffer_after_event_days", cfg("defaults.buffer_after_event_days"))
     events = trip.get("fixed_events", [])
     first_events = [e for e in events if e.get("region", 0) == 0]
     if first_events:
@@ -119,6 +130,10 @@ def d2_segments(cfg: Config, trip: dict, airports: Airports) -> tuple[list[dict]
         if arrivals[k] > latest:
             problems.append(f"region {k} arrival {arrivals[k]} is after the last day for event "
                             f"'{e.get('name', '')}' ({latest})")
+        earliest = d(e["date"]) + timedelta(days=buffer_after)
+        if leaves[k] < earliest:
+            problems.append(f"region {k} departure {leaves[k]} is before the first day to leave after event "
+                            f"'{e.get('name', '')}' ({earliest})")
     if trip.get("travel_window"):
         lo, hi = d(trip["travel_window"][0]), d(trip["travel_window"][1])
         if arrive_first - timedelta(days=cfg("dates.max_journey_days")) < lo or leaves[-1] > hi:

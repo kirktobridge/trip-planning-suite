@@ -11,7 +11,11 @@ The owner wanted to enter the trip details in a web page and pass them to Claude
 - **The model still selects the airports** from the regions and must-do items. That is why the text is not the trip input JSON.
 - **A checklist in `scripts/README.md`, not a skill,** for changes to intake items. It is short, applies only to this repo, and `CLAUDE.md` points to it in every session.
 
+## Found along the way
+
+- **Two form fields had no effect in the scripts.** The new unused-default test found `defaults.stopover_nights_min`; `defaults.buffer_after_event_days` was already known. Both now work: `plan` reports a departure that is too soon after an event, and `build` removes a gateway route with too few nights.
+- **A minimum above the default maximum would remove every stopover.** Rule D1 now lets the value that the user gave win, and `init` refuses two given values that conflict.
+
 ## Open
 
-- **`defaults.buffer_after_event_days` has no effect in the scripts.** Rule D2 uses only the buffer before an event.
-- **`defaults.stopover_nights_min` has no effect in the scripts.** They limit only the maximum nights. The new unused-default test found this. Both gaps are in `NOT_IN_SCRIPTS` in `tests/test_intake_form.py`.
+- **No real trip has used the form yet.**

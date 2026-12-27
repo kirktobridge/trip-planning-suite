@@ -73,6 +73,55 @@ def test_d2_reports_event_conflict(cfg, trip_input):
     assert problems and "Nile cruise" in problems[0]
 
 
+def test_d2_buffer_after_event(cfg, trip_input):
+    def problems(date_, **values):
+        trip = copy.deepcopy(trip_input)
+        trip["fixed_events"].append({"name": "Dinner", "date": date_, "region": 0})
+        trip["user_values"].update(values)
+        return D.d2_segments(cfg, trip, Airports())[1]
+
+    # The party is in region 0 from 2027-07-23 to 2027-07-28.
+    assert problems("2027-07-28") == []
+    assert "Dinner" in problems("2027-07-29")[0]
+    after = {"defaults.buffer_after_event_days": 2}
+    assert problems("2027-07-26", **after) == []
+    assert "2027-07-29" in problems("2027-07-27", **after)[0]
+
+
+def test_d1_stopover_nights_min_and_max(cfg, trip_input):
+    def nights(**values):
+        given = {f"defaults.stopover_nights_{k}": v for k, v in values.items()}
+        lim = D.d1_limits(Config.load(given), {**trip_input, "user_values": given})
+        return lim["stopover_nights_min"], lim["stopover_nights_max"]
+
+    assert nights(min=4) == (4, 4)
+    assert nights(max=0) == (0, 0)
+    with pytest.raises(ValueError):
+        nights(min=3, max=2)
+
+
+@pytest.mark.parametrize("day, min_nights, removed", [
+    ("22", 2, False),   # Same day: a connection, not a stopover
+    ("23", 2, True),
+    ("24", 2, False),
+    ("23", 1, False),
+])
+def test_stopover_nights_min(cfg, trip_input, day, min_nights, removed):
+    st = planned_state(cfg, trip_input)
+    st["limits"]["stopover_nights_min"] = min_nights
+    for i, purpose in enumerate(("gw_out_1", "gw_out_2")):
+        st["searches"].append({"id": f"S{i}", "purpose": purpose, "segment": "out", "gateway": "IST",
+                               "status": "done", "wave": "2", "cost": 1})
+    st["options"] = [
+        opt(id="S0.1", search="S0", purpose="gw_out_1", segment="out", gateway="IST",
+            origin="CLT", destination="IST", depart="2027-07-22T00:30", arrive="2027-07-22T08:00"),
+        opt(id="S1.1", search="S1", purpose="gw_out_2", segment="out", gateway="IST",
+            origin="IST", destination="AMM", depart=f"2027-07-{day}T18:00", arrive=f"2027-07-{day}T20:00"),
+    ]
+    [route] = B.build_routes(cfg, st)["out"]
+    assert any("stopover_nights_min" in x for x in route["remove"]) == removed
+
+
 def test_d2_same_city_needs_no_internal_segment(cfg, trip_input):
     trip = copy.deepcopy(trip_input)
     trip["regions"][1]["entry"] = "AMM"

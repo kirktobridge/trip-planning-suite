@@ -88,7 +88,10 @@ def cmd_init(a, st_path: Path) -> None:
         sys.exit(str(e))
     state = S.new_state(trip)
     cfg = D.config_for(state)
-    state["limits"] = D.d1_limits(cfg, trip)
+    try:
+        state["limits"] = D.d1_limits(cfg, trip)
+    except ValueError as e:
+        sys.exit(str(e))
     credits = a.credits
     if a.allowance:
         credits = json.loads(Path(a.allowance).read_text(encoding="utf-8"))["credits"]["now"]

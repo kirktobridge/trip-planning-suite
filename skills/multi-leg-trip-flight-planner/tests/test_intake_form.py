@@ -12,9 +12,7 @@ DEFAULTS = {f"defaults.{k}" for k in Config.load().section("defaults")}
 
 # Defaults that the scripts do not use, with the reason.
 NOT_IN_SCRIPTS = {
-    "defaults.audience",                 # The model uses it: SKILL.md, Phase 5 (route map)
-    "defaults.buffer_after_event_days",  # Known gap: D2 uses only the buffer before an event
-    "defaults.stopover_nights_min",      # Known gap: the scripts limit only the maximum nights
+    "defaults.audience",  # The model uses it: SKILL.md, Phase 5 (route map)
 }
 
 

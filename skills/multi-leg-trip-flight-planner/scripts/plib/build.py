@@ -162,6 +162,8 @@ def build_routes(cfg: Config, state: dict) -> dict[str, list[dict]]:
                     r["gateway"] = a["gateway"]
                     if not _junction(cfg, state, airports, r, a, b):
                         continue
+                    if 0 < r["nights"] < limits["stopover_nights_min"]:  # A same-day connection is not a stopover
+                        r["remove"].append(f"stopover nights {r['nights']} < stopover_nights_min")
                     for o in (a, b):
                         _add_option(cfg, state, r, o)
                         r["travel_min"] += o["duration_min"]
