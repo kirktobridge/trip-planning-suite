@@ -39,6 +39,8 @@ button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;color:var(-
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #out{font-size:14px;margin-block:0 12px}
 .note{font-size:15px;color:var(--soft);margin:0 0 12px}
+#checks{margin:0 0 14px;padding:0;list-style:none;font-size:15px}#checks li{padding:7px 0;border-top:1px solid var(--line)}#checks .wrong{color:var(--red);font-weight:600}
+#form :invalid{border-color:var(--red);border-width:2px}
 #status{min-height:1.5em;margin-block:10px;font-size:15px}
 </style>
 </head>
@@ -54,7 +56,7 @@ button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;color:var(-
 <label>Children (2–11)<input id="children" data-key="party.children" type="number" min="0" inputmode="numeric"></label>
 <label>Infants<input id="infants" data-key="party.infants" type="number" min="0" inputmode="numeric"></label>
 <label>Checked bags per traveler<input id="bags" data-key="defaults.checked_bags_per_traveler" type="number" min="0" inputmode="numeric"></label>
-<label>Currency<input id="currency" data-key="currency" maxlength="3" placeholder="3-letter code"></label>
+<label>Currency<input id="currency" data-key="currency" maxlength="3" pattern="[A-Za-z]{3}" title="Use 3 letters" placeholder="3-letter code"></label>
 </div></fieldset>
 <fieldset><legend>Regions, in order</legend><div id="regions" data-key="regions"></div><button type="button" id="add-regions">Add a region</button></fieldset>
 <fieldset><legend>Dates</legend><div class="grid">
@@ -68,19 +70,19 @@ button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;color:var(-
 <fieldset><legend>Stopovers</legend><div class="grid">
 <label>Fewest nights<input id="so-min" data-key="defaults.stopover_nights_min" type="number" min="0" inputmode="numeric"></label>
 <label>Most nights<input id="so-max" data-key="defaults.stopover_nights_max" type="number" min="0" inputmode="numeric"></label>
-<label>Hotel budget per traveler, per night<input id="hotel" data-key="defaults.hotel_per_traveler_per_night" type="number" min="0" inputmode="decimal"></label>
+<label>Hotel budget per traveler, per night<input id="hotel" data-key="defaults.hotel_per_traveler_per_night" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>Why stop over?<select id="so-value" data-key="defaults.stopover_has_own_value"><option value="">Use default</option><option value="false">Only if it lowers the price</option><option value="true">I want one for its own sake</option></select></label>
 <label class="wide">Preferred stopover cities<input id="gateways" data-key="preferred_gateways"></label>
 </div></fieldset>
 <fieldset><legend>Comfort and time</legend><div class="grid">
-<label>Most travel hours, each direction<input id="hours" data-key="defaults.max_travel_hours_per_direction" type="number" min="1" inputmode="decimal"></label>
+<label>Most travel hours, each direction<input id="hours" data-key="defaults.max_travel_hours_per_direction" type="number" min="1" step="any" inputmode="decimal"></label>
 <label>Most connections per flight segment<input id="connections" data-key="defaults.max_connections_per_segment" type="number" min="0" inputmode="numeric"></label>
 <label>Separate tickets OK?<select id="separate" data-key="defaults.separate_tickets_acceptable"><option value="">Use default</option><option value="true">Yes</option><option value="false">No</option></select></label>
 <label>Night arrivals OK?<select id="night" data-key="defaults.night_arrivals_acceptable"><option value="">Use default</option><option value="true">Yes</option><option value="false">No</option></select></label>
-<label>Worth of one hour less travel, per traveler<input id="time-value" data-key="defaults.time_value_per_traveler_per_hour" type="number" min="0" inputmode="decimal"></label>
+<label>Worth of one hour less travel, per traveler<input id="time-value" data-key="defaults.time_value_per_traveler_per_hour" type="number" min="0" step="any" inputmode="decimal"></label>
 </div></fieldset>
 <fieldset><legend>Leave and sharing</legend><div class="grid">
-<label>Leave days available<input id="leave" data-key="defaults.leave_days_available" type="number" min="0" inputmode="decimal"></label>
+<label>Leave days available<input id="leave" data-key="defaults.leave_days_available" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>Will other travelers see the plan?<select id="audience" data-key="defaults.audience"><option value="">Use default</option><option value="other_travelers">Yes</option><option value="user_only">No</option></select></label>
 <label class="wide">Which days use leave?<input id="leave-days" data-key="note.days_that_use_leave" placeholder="Such as weekdays except public holidays"></label>
 <label class="wide">Anything else<textarea id="notes" data-key="note.other" rows="3"></textarea></label>
@@ -88,6 +90,7 @@ button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;color:var(-
 </form>
 <aside><h2>Your answers</h2>
 <textarea id="out" readonly rows="14" aria-label="Text to paste into Claude"></textarea>
+<ul id="checks" aria-live="polite" aria-label="Things to check"></ul>
 <button type="button" id="copy">Copy for Claude</button>
 <p id="status" role="status"></p>
 <p class="note">Paste the text into your chat with Claude. The names in it are the planner’s own settings.</p>
@@ -101,27 +104,56 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const lists={
  regions:{one:'Region',fields:[['name','Region or country'],['days','Days there','number'],['must_do','Must do there','wide']]},
- events:{one:'Event',fields:[['name','Event'],['date','Date','date'],['region','In which region?']]}
+ events:{one:'Event',fields:[['name','Event'],['date','Date','date'],['region','In which region?','region']]}
 };
 const single=[...document.querySelectorAll('#form [id]')].filter(e=>e.matches('input,select,textarea'));
 const blank=()=>({v:{},regions:[{}],events:[]});
 let state=blank();
 
+const filled=r=>Object.values(r).some(clean);
+const TYPES={number:'type="number" min="0" inputmode="numeric"',date:'type="date"'};
+function control(name,i,k,type,value){
+ const at=`id="${name}-${i}-${k}" data-list="${name}" data-i="${i}" data-k="${k}"`;
+ if(type!=='region') return `<input ${at} value="${esc(value)}" ${TYPES[type]||''}>`;
+ return `<select ${at}><option value="">Choose a region</option>${state.regions.map((r,n)=>filled(r)?`<option value="${n}"${String(n)===String(value)?' selected':''}>${n+1}. ${esc(clean(r.name)||'No name')}</option>`:'').join('')}</select>`;
+}
 function drawList(name){
  const {one,fields}=lists[name];
- $(name).innerHTML=state[name].map((r,i)=>`<div class="row"><div class="top"><strong>${one} ${i+1}</strong><button type="button" data-remove="${name}" data-i="${i}" aria-label="Remove ${one.toLowerCase()} ${i+1}">Remove</button></div><div class="grid">${fields.map(([k,l,t])=>`<label${t==='wide'?' class="wide"':''}>${l}<input id="${name}-${i}-${k}" data-list="${name}" data-i="${i}" data-k="${k}" value="${esc(r[k])}"${t==='number'?' type="number" min="0" inputmode="numeric"':t==='date'?' type="date"':''}></label>`).join('')}</div></div>`).join('');
+ $(name).innerHTML=state[name].map((r,i)=>`<div class="row"><div class="top"><strong>${one} ${i+1}</strong><button type="button" data-remove="${name}" data-i="${i}" aria-label="Remove ${one.toLowerCase()} ${i+1}">Remove</button></div><div class="grid">${fields.map(([k,l,t])=>`<label${t==='wide'?' class="wide"':''}>${l}${control(name,i,k,t,r[k])}</label>`).join('')}</div></div>`).join('');
 }
 function text(){
  const lines=['Plan this trip with multi-leg-trip-flight-planner.','','TRIP INTAKE'];
  for(const e of single){ const x=clean(state.v[e.id]); if(x) lines.push(`${e.dataset.key}: ${x}`); }
  for(const name in lists){
-  const rows=state[name].filter(r=>Object.values(r).some(clean));
+  let rows=state[name].filter(filled);
+  if(name==='events') rows=rows.map(r=>{const n=state.regions.filter(filled).indexOf(state.regions[r.region]);return {...r,region:n<0?'':n}});
   rows.forEach((r,i)=>lines.push(`${$(name).dataset.key}[${i}]: `+lists[name].fields.filter(([k])=>clean(r[k])).map(([k])=>`${k}=${clean(r[k])}`).join('; ')));
  }
  lines.push('END OF INTAKE');
  return lines.join('\n');
 }
+// Compare the answers with each other only. The planner checks everything that needs its rules or defaults.
+function checks(){
+ const v=state.v, wrong=[], blank=[], first=state.regions.findIndex(filled);
+ for(const e of $('form').querySelectorAll('input:invalid')){
+  const row=e.dataset.list?`${lists[e.dataset.list].one} ${+e.dataset.i+1}, `:'';
+  wrong.push(`${row}${clean(e.closest('label').firstChild.textContent)}: ${e.title||e.validationMessage}`);
+ }
+ const lo=v.earliest, hi=v.latest;
+ const inWindow=(what,date)=>{ if(date&&((lo&&date<lo)||(hi&&date>hi))) wrong.push(`${what} is outside your earliest departure and latest return.`); };
+ if(v['so-min']&&v['so-max']&&+v['so-min']>+v['so-max']) wrong.push('Fewest nights is more than most nights.');
+ if(lo&&hi&&hi<lo) wrong.push('Latest return is before earliest departure.');
+ else{ inWindow('Arrival in the first region',v.arrive); state.events.forEach((e,i)=>inWindow(clean(e.name)||`Event ${i+1}`,e.date)); }
+ if(!clean(v.home)) blank.push('home airport');
+ if(first<0) blank.push('regions');
+ state.regions.forEach((r,i)=>{ if(!filled(r)) return; if(!clean(r.name)) wrong.push(`Region ${i+1} has no name.`); if(!clean(r.days)) blank.push(`days in ${clean(r.name)||`region ${i+1}`}`); });
+ const several=state.regions.filter(filled).length>1;
+ state.events.forEach((e,i)=>{ if(!filled(e)) return; const what=clean(e.name)||`event ${i+1}`; if(!e.date) blank.push(`date of ${what}`); if(several&&clean(e.region)==='') blank.push(`region of ${what}`); });
+ if(!v.arrive&&!state.events.some(e=>e.date&&(clean(e.region)===''||+e.region===first))) blank.push('arrival date, or an event in the first region');
+ $('checks').replaceChildren(...[...wrong.map(t=>[t,'wrong']),...(blank.length?[[`Still blank: ${blank.join('; ')}. Claude will use what it remembers, or ask.`,'']]:[])].map(([t,c])=>Object.assign(document.createElement('li'),{textContent:t,className:c})));
+}
 function update(){
+ checks();
  $('out').value=text(); $('status').textContent='';
  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
 }
@@ -133,12 +165,15 @@ function draw(){
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('form').addEventListener('input',({target:t})=>{
  if(t.dataset.list) state[t.dataset.list][t.dataset.i][t.dataset.k]=t.value; else state.v[t.id]=t.value;
+ if(t.dataset.list==='regions') drawList('events');
  update();
 });
 for(const n in lists) $('add-'+n).onclick=()=>{state[n].push({});drawList(n);update();$(`${n}-${state[n].length-1}-name`).focus()};
 $('form').addEventListener('click',({target:t})=>{
  const n=t.dataset.remove; if(!n) return;
- state[n].splice(t.dataset.i,1); drawList(n); update(); $('add-'+n).focus();
+ const gone=+t.dataset.i;
+ state[n].splice(gone,1); drawList(n);
+ if(n==='regions'){ for(const e of state.events) if(clean(e.region)!=='') e.region=+e.region===gone?'':+e.region-(+e.region>gone); drawList('events'); } update(); $('add-'+n).focus();
 });
 $('copy').onclick=async()=>{
  let ok=false;
@@ -154,6 +189,7 @@ $('clear').onclick=()=>{
 function start(saved){
  if(!saved) try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(saved?.v&&Array.isArray(saved.regions)&&Array.isArray(saved.events)) state=saved;
+ for(const e of state.events) if(!state.regions[e.region]) e.region='';
  draw();
 }
 const hot=window.claude?.hot;

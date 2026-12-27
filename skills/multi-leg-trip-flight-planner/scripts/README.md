@@ -25,7 +25,7 @@ When LetsFG changes its format (`ingest` reports "unreadable"), add the new outp
 
 First decide what will change because of the answer. If nothing will change, do not add the item.
 
-1. Add the item to `intake/form.html`. Give a fixed field an `id` and a `data-key`. Put a detail of each region or event in `lists` in the form's script; it does not need a `data-key`. Make each dropdown `value` exactly what the planner expects. Do not show the default value.
+1. Add the item to `intake/form.html`. Give a fixed field an `id` and a `data-key`. Put a detail of each region or event in `lists` in the form's script; it does not need a `data-key`. Make each dropdown `value` exactly what the planner expects. Do not show the default value. If a wrong answer is visible from the answers alone, add a warning to `checks` in the form's script. A check that needs a default, an airport or a calculated date goes in the planner.
 2. Make the other changes for the kind of item:
 
    | Kind | Also change |
