@@ -19,6 +19,7 @@ Each fact has one home. Change it there and link to it; do not copy it.
 - `SKILL.md` and `references/` use ASD-STE100-style English: short sentences, one instruction per sentence, and only the terms in the `SKILL.md` Terms table.
 - `SKILL.md` is loaded every time the skill runs. Keep in it only what the model needs on every run; put the rest in `references/` or `scripts/`.
 - Do not put numbers in Markdown files that `config.yaml` holds. Refer to the key.
+- Before you add, change or remove an intake item, follow "Changing an intake item" in `skills/<skill>/scripts/README.md`.
 - Tests must pass before a commit.
 - LetsFG searches spend the owner's daily credits. Use fixtures; do a live search only when the owner asks. Never book.
 - Work on the session branch. Merge to `main` (fast-forward) only when the owner asks.
